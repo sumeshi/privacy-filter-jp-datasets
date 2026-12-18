@@ -213,9 +213,17 @@ def generate(n: int, seed: int) -> tuple[list[dict], dict[str, int]]:
     rng = random.Random(seed)
     rows = []
     style_counts: dict[str, int] = {name: 0 for name in _MAKER_NAMES}
+    seen = set()
     for _ in range(n):
         name, fn, _ = rng.choices(_ROW_MAKERS, weights=_MAKER_WEIGHTS)[0]
-        rows.append(fn(rng))
+        for _ in range(100):
+            row = fn(rng)
+            if row["text"] not in seen:
+                seen.add(row["text"])
+                rows.append(row)
+                break
+        else:
+            raise ValueError(f"exhausted unique examples for {name}")
         style_counts[name] += 1
     rng.shuffle(rows)
     return rows, style_counts

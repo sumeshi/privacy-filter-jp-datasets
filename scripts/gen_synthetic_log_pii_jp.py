@@ -81,6 +81,10 @@ JP_CONTEXT_LINES = [
 
 def kv_piece(rng, key, value):
     style = rng.random()
+    if style < 0.12:
+        return f"{key}:{value}"
+    if style < 0.22:
+        return f"{key}：{value}"
     if style < 0.55:
         return f"{key}={value}"
     if style < 0.75:
@@ -130,11 +134,19 @@ def make_block(rng) -> dict:
 def generate(n: int, seed: int) -> list[dict]:
     rng = random.Random(seed)
     rows = []
-    for _ in range(n):
+    seen = set()
+    for _ in range(n * 10):
+        if len(rows) == n:
+            break
         row = make_single(rng) if rng.random() < 0.6 else make_block(rng)
+        if row["text"] in seen:
+            continue
+        seen.add(row["text"])
         for s in row["spans"]:
             assert row["text"][s["start"]:s["end"]], "empty span"
         rows.append(row)
+    if len(rows) != n:
+        raise ValueError("exhausted unique log examples")
     rng.shuffle(rows)
     return rows
 

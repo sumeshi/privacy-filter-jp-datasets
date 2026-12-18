@@ -80,26 +80,28 @@ def _build(segments: list[Seg]) -> dict:
 # ---------------------------------------------------------------------------
 
 def _load_address_pool(address_file: "str | None") -> list[str]:
-    if address_file:
-        p = Path(address_file)
-        if p.exists():
-            pool: list[str] = []
-            with open(p, encoding="utf-8") as f:
-                for line in f:
-                    line = line.strip()
-                    if not line:
-                        continue
-                    try:
-                        row = json.loads(line)
-                        text = row["text"]
-                        for span in row.get("spans", []):
-                            if span.get("label") == "private_address":
-                                pool.append(text[span["start"]:span["end"]])
-                    except (json.JSONDecodeError, KeyError):
-                        pass
-            if pool:
-                return pool
-    return list(FALLBACK_ADDRESSES)
+    if address_file is None:
+        print(f"no address file supplied; using {len(FALLBACK_ADDRESSES)} sample addresses", file=sys.stderr)
+        return list(FALLBACK_ADDRESSES)
+
+    pool = {}
+    with open(address_file, encoding="utf-8") as f:
+        for lineno, line in enumerate(f, 1):
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            text = row["text"]
+            for span in row["spans"]:
+                if span["label"] != "private_address":
+                    continue
+                start, end = span["start"], span["end"]
+                if not 0 <= start < end <= len(text) or not text[start:end].strip():
+                    raise ValueError(f"{address_file}:{lineno}: invalid address span")
+                pool[text[start:end]] = None
+    if not pool:
+        raise ValueError(f"{address_file}: no private_address spans")
+    print(f"loaded {len(pool)} unique addresses", file=sys.stderr)
+    return list(pool)
 
 
 def _pick_addr(rng: random.Random, pool: list[str]) -> str:
@@ -211,7 +213,7 @@ def _doc_business_mail(rng: random.Random, pool: list[str], zk: bool) -> dict:
         (sig_co + " ", None), (sig_dept + "\n", None),
         (sender_kanji, "private_person"), ("（", None), (sender_kana, "private_person"), ("）\n", None),
         ("TEL：", None), (sig_phone_a, "private_phone"), ("／FAX：", None), (sig_phone_b, "private_phone"), ("\n", None),
-        ("Mail：", None), (sig_email, "private_email"), ("\n", None),
+        (rng.choice(["Mail：", "Mail:", "E-mail: ", "メール:"]), None), (sig_email, "private_email"), ("\n", None),
         (sig_addr, "private_address"), ("\n", None),
         (sig_url, "private_url"), ("\n", None),
         ("――――", None),
@@ -293,11 +295,11 @@ def _doc_support_log(rng: random.Random, pool: list[str], zk: bool) -> dict:
     ]), None))
 
     receipt_id = pv.random_generic_id(rng)
-    segs += [(rng.choice(["受付ID：", "対応番号：", "チケット番号："]), None),
+    segs += [(rng.choice(["受付ID：", "対応番号：", "チケット番号：", "受付番号:", "Case ID: "]), None),
              (receipt_id, "account_number"), ("\n", None)]
 
     date_val = _date(rng, zk, year_key="recent")
-    segs += [(rng.choice(["受付日：", "対応日時：", "問い合わせ日："]), None),
+    segs += [(rng.choice(["受付日：", "対応日時：", "問い合わせ日：", "受付日:", "1. "]), None),
              (date_val, "private_date"), ("\n", None)]
 
     cust_name = pv.random_person(rng, style="kanji")

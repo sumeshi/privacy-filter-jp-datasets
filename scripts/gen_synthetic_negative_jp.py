@@ -143,16 +143,27 @@ def generate(n: int, seed: int) -> list[dict]:
     rng = random.Random(seed)
     rows = []
     counts = {g.__name__: 0 for g in GENERATORS}
-    while len(rows) < n:
+    seen = set()
+    for _ in range(n * 50):
+        if len(rows) == n:
+            break
         gen = GENERATORS[len(rows) % len(GENERATORS)]
         text = gen(rng)
         # Occasionally join two sentences for slightly longer negatives.
         if rng.random() < 0.25:
             text = f"{gen_boilerplate(rng)}{text}"
+        if text in seen:
+            # Add a second non-PII sentence instead of oversampling boilerplate.
+            text += "\n" + rng.choice(GENERATORS[:-1])(rng)
+        if text in seen:
+            continue
+        seen.add(text)
         if any(p.search(text) for p in FORBIDDEN):
             raise AssertionError(f"forbidden pattern in negative row: {text!r}")
         rows.append({"text": text, "spans": []})
         counts[gen.__name__] += 1
+    if len(rows) != n:
+        raise ValueError("exhausted unique negative examples")
     rng.shuffle(rows)
     for name, c in counts.items():
         print(f"{name}: {c}", file=sys.stderr)

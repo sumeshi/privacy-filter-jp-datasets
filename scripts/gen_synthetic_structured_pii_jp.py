@@ -135,6 +135,18 @@ def generate(per_label: int, seed: int) -> list[dict]:
         for _ in range(per_label):
             rows.append(make_example(rng, label))
     rng.shuffle(rows)
+    # Preserve the order of existing examples when refreshing the public data.
+    # Resample collisions within the same label so the mix stays balanced.
+    seen = set()
+    for i, row in enumerate(rows):
+        for _ in range(100):
+            if row["text"] not in seen:
+                seen.add(row["text"])
+                rows[i] = row
+                break
+            row = make_example(rng, row["spans"][0]["label"])
+        else:
+            raise ValueError("exhausted unique structured examples")
     return rows
 
 

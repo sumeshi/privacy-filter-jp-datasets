@@ -47,9 +47,6 @@ Tracked under `generated/`:
 - `synthetic_date_id_jp.jsonl`
 - `synthetic_structured_pii_jp.jsonl`
 - `synthetic_boundary_jp.jsonl`
-- `synthetic_person_jp.jsonl`
-- `synthetic_phone_id_jp.jsonl`
-- `synthetic_negative_jp.jsonl`
 
 These tracked synthetic JSONL files are distributed under this repository's MIT
 License.
@@ -79,8 +76,15 @@ python3 scripts/gen_synthetic_person_jp.py -n 4000 --seed 12
 python3 scripts/gen_synthetic_negative_jp.py -n 2000 --seed 13
 python3 scripts/gen_synthetic_docs_jp.py -n 3000 --seed 14 \
   --address-file generated/synthetic_address_jp.jsonl
+python3 scripts/gen_synthetic_log_pii_jp.py -n 1500 --seed 15
 python3 scripts/validate_jsonl.py generated/*.jsonl
 ```
+
+An explicit `--address-file` must contain usable address spans. Omit it
+only for a smoke run using the small example pool. The validator looks for
+`label_space/jp-basic.json` in the parent engine or a sibling
+`privacy-filter-jp.cpp` checkout. Elsewhere pass `--labels PATH`.
+Add `--strict-duplicates` to reject repeated text across all input files.
 
 Each script writes to `generated/` by default, using the script location rather
 than the current working directory.

@@ -18,7 +18,11 @@ import json
 from pathlib import Path
 import sys
 
-DEFAULT_LABELS = Path(__file__).resolve().parents[3] / "label_space" / "jp-basic.json"
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_LABELS = ROOT.parent.parent / "label_space" / "jp-basic.json"
+# The standalone checkout may also be next to the engine.
+if not DEFAULT_LABELS.exists():
+    DEFAULT_LABELS = ROOT.parent / "privacy-filter-jp.cpp" / "label_space" / "jp-basic.json"
 
 
 def load_labels(path: str) -> set[str]:
@@ -68,6 +72,8 @@ def main() -> int:
     ap.add_argument("files", nargs="+")
     ap.add_argument("--labels", default=str(DEFAULT_LABELS))
     ap.add_argument("--against", nargs="*", default=[])
+    ap.add_argument("--strict-duplicates", action="store_true",
+                    help="fail on repeated text, including repeats across files")
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args()
 
@@ -79,6 +85,7 @@ def main() -> int:
             if line:
                 against_texts.setdefault(json.loads(line)["text"].strip(), path)
 
+    seen = set()
     any_error = False
     for path in args.files:
         errors: list[str] = []
@@ -98,6 +105,11 @@ def main() -> int:
             n_spans += validate_row(row, allowed, errors, lineno)
             if isinstance(row, dict) and isinstance(row.get("text"), str):
                 texts[row["text"]] += 1
+                if args.strict_duplicates:
+                    key = row["text"].strip()
+                    if key in seen:
+                        errors.append(f"line {lineno}: duplicate text")
+                    seen.add(key)
                 for span in row.get("spans") or []:
                     if isinstance(span, dict) and span.get("label"):
                         label_hist[span["label"]] += 1
