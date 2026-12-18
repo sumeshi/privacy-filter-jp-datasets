@@ -13,10 +13,28 @@ import gen_synthetic_docs_jp as docs
 import gen_synthetic_log_pii_jp as logs
 import gen_synthetic_negative_jp as negatives
 import gen_synthetic_person_jp as people
+import gen_synthetic_records_jp as records
 import gen_synthetic_structured_pii_jp as structured
 
 
 class GeneratorTests(unittest.TestCase):
+    def test_contact_records(self):
+        rows = records.generate(2500, 16)
+        self.assertEqual(rows, records.generate(2500, 16))
+        self.assertEqual(len({r["text"] for r in rows}), 2500)
+        self.assertEqual(sum(not r["spans"] for r in rows), 500)
+        for row in rows:
+            names = []
+            for span in row["spans"]:
+                value = row["text"][span["start"]:span["end"]]
+                self.assertTrue(value and value == value.strip())
+                if span["label"] == "private_person":
+                    names.append(value)
+                if span["label"] == "secret":
+                    self.assertRegex(value, r"^demo_[0-9a-f]{16}(?:==|/\+7|-test)?$")
+            if len(names) > 1:
+                self.assertIn(names[-1], names[:-1])
+
     def test_bearer_includes_scheme(self):
         rows = structured.generate(1200, 2)
         matches = 0

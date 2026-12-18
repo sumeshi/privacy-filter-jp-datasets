@@ -32,6 +32,9 @@ upstream source data and converted upstream-derived JSONL are not tracked.
   its own span. Rosters include surname-only lists with roles outside the spans.
 - `scripts/gen_synthetic_log_pii_jp.py`: structured fields and log records.
   Service account identifiers in logs and incident reports use `account_number`.
+- `scripts/gen_synthetic_records_jp.py`: 2,500 synthetic records by default.
+  Equal parts meeting rosters with repeated names, callbacks, receipts with
+  times outside date spans, configuration snippets and PII-free lookalikes.
 - `scripts/gen_synthetic_negative_jp.py`: O-only negative rows (business text
   with PII-lookalike numbers) to suppress over-detection.
 - `scripts/validate_jsonl.py`: validator for span JSONL (offsets, labels,
@@ -81,6 +84,7 @@ python3 scripts/gen_synthetic_negative_jp.py -n 2000 --seed 13
 python3 scripts/gen_synthetic_docs_jp.py -n 3000 --seed 14 \
   --address-file generated/synthetic_address_jp.jsonl
 python3 scripts/gen_synthetic_log_pii_jp.py -n 1500 --seed 15
+python3 scripts/gen_synthetic_records_jp.py -n 2500 --seed 16
 python3 scripts/validate_jsonl.py generated/*.jsonl
 ```
 
