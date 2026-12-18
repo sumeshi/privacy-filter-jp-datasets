@@ -9,7 +9,7 @@
 {"text": "パスワード：6Yg5y49uhr6ydSrO.ocRqimgSXEcprYGtUMLD1PJs.BK1Rfs6zt4Kvz9Qv", "spans": [{"start": 6, "end": 64, "label": "secret"}]}
 {"text": "環境変数にPRIVATE_API_KEY=Bearer bmk1cQm2CCeraNCpT58TKFKsJSKJCmYOを保存しないでください。", "spans": [{"start": 21, "end": 60, "label": "secret"}]}
 {"text": "https://privacy.example.invalid/orders/test-8801?token=Vz4Zzk8Iwo6t を社内で共有しないでください。", "spans": [{"start": 0, "end": 67, "label": "private_url"}]}
-{"text": "Bearer tokenはBearer ymmemMe1zystIV9HkhOVLb5UDJegNDaHです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer ymmemMe1zystIV9HkhOVLb5UDJegNDaHです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "携帯番号：06-3548-1362", "spans": [{"start": 5, "end": 17, "label": "private_phone"}]}
 {"text": "注文詳細はhttps://privacy.example.invalid/accounts/R20260610です。", "spans": [{"start": 5, "end": 55, "label": "private_url"}]}
 {"text": "APIキー：pk_test_efj1H0mvEutxPtQ80s5wCSix", "spans": [{"start": 6, "end": 38, "label": "secret"}]}
@@ -198,7 +198,7 @@
 {"text": "担当者の電話は070-4658-1878、メールは別途確認します。", "spans": [{"start": 7, "end": 20, "label": "private_phone"}]}
 {"text": "パスワード：sk-test-UDBwRtCImYDW0UWHtUKwEEt8", "spans": [{"start": 6, "end": 38, "label": "secret"}]}
 {"text": "APIキー：api_tRh3RxHgMOg0RuP0ceRRMbvGJbqM", "spans": [{"start": 6, "end": 38, "label": "secret"}]}
-{"text": "Bearer tokenはBearer ncJNusTHoVou39e1NU1iXByfSmF9DOgjです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer ncJNusTHoVou39e1NU1iXByfSmF9DOgjです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "連絡先メールはtaro.suzuki449@example.invalidです。", "spans": [{"start": 7, "end": 37, "label": "private_email"}]}
 {"text": "連絡先メールはtaro-suzuki308@example.testです。", "spans": [{"start": 7, "end": 34, "label": "private_email"}]}
 {"text": "以下のURLを開いてください：https://example.invalid/verify/user-5101", "spans": [{"start": 15, "end": 55, "label": "private_url"}]}
@@ -224,7 +224,7 @@
 {"text": "本人確認URL：https://privacy.example.invalid/download/test-4764", "spans": [{"start": 8, "end": 58, "label": "private_url"}]}
 {"text": "認証トークン：sk-test-q0DtIypRVCfgayFdIDczEc2R", "spans": [{"start": 7, "end": 39, "label": "secret"}]}
 {"text": "請求書の送付先：yumi-yamada182@example.invalid", "spans": [{"start": 8, "end": 38, "label": "private_email"}]}
-{"text": "Bearer tokenはBearer whGE0yWtPiEpeyW69LF1NQohgG1keX3Hです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer whGE0yWtPiEpeyW69LF1NQohgG1keX3Hです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "パスワード：sk-test-C4BWNNC0DEzsNDLhPHEyWE6q", "spans": [{"start": 6, "end": 38, "label": "secret"}]}
 {"text": "折り返し先：050-4572-3582", "spans": [{"start": 6, "end": 19, "label": "private_phone"}]}
 {"text": "APIキー：Bearer FnGzmCNrpE3x49Yn0S7mVNXEEPTmaEhl", "spans": [{"start": 6, "end": 45, "label": "secret"}]}
@@ -273,7 +273,7 @@
 {"text": "https://example.invalid/accounts/test-7538 を社内で共有しないでください。", "spans": [{"start": 0, "end": 42, "label": "private_url"}]}
 {"text": "連絡先は03-8293-1001です。", "spans": [{"start": 4, "end": 16, "label": "private_phone"}]}
 {"text": "環境変数にPRIVATE_API_KEY=sk-test-JPo8UEQbzW8Gd7Yh5uOdOQkxを保存しないでください。", "spans": [{"start": 21, "end": 53, "label": "secret"}]}
-{"text": "Bearer tokenはBearer kx1pmnREcblFBA17EEI2A2ZmBmDb8WYgです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer kx1pmnREcblFBA17EEI2A2ZmBmDb8WYgです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "Bearer tokenはsk-test-6rsZv5PKVcZfiFeLytuVh8tEです。", "spans": [{"start": 13, "end": 45, "label": "secret"}]}
 {"text": "環境変数にPRIVATE_API_KEY=pk_test_44MoN18J50pLp1bGItsFpDoFを保存しないでください。", "spans": [{"start": 21, "end": 53, "label": "secret"}]}
 {"text": "確認URL：https://example.invalid/orders/test-6907", "spans": [{"start": 6, "end": 46, "label": "private_url"}]}
@@ -291,7 +291,7 @@
 {"text": "パスワード：sk-test-1hdLhT6T2dz2oCmKGrAdjS7x", "spans": [{"start": 6, "end": 38, "label": "secret"}]}
 {"text": "ken-yamada662@example.invalid へ確認してください。", "spans": [{"start": 0, "end": 29, "label": "private_email"}]}
 {"text": "hanako.sato515@example.invalid へ確認してください。", "spans": [{"start": 0, "end": 30, "label": "private_email"}]}
-{"text": "Bearer tokenはBearer ZZIMCQ51GVhWYNWZkazncyetr14c426oです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer ZZIMCQ51GVhWYNWZkazncyetr14c426oです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "連絡先メールはhanako.kobayashi383@example.jpです。", "spans": [{"start": 7, "end": 37, "label": "private_email"}]}
 {"text": "折り返し先：080-9525-9161", "spans": [{"start": 6, "end": 19, "label": "private_phone"}]}
 {"text": "パスワード：dummy-password-0000", "spans": [{"start": 6, "end": 25, "label": "secret"}]}
@@ -389,7 +389,7 @@
 {"text": "携帯番号：03-7127-8112", "spans": [{"start": 5, "end": 17, "label": "private_phone"}]}
 {"text": "連絡先は090-3217-9801です。", "spans": [{"start": 4, "end": 17, "label": "private_phone"}]}
 {"text": "認証トークン：QdYLqFC8KTGA2Tzs.oMac9YIfyJpPVXw9zgHiUap5.izcz1Osj5MhZBkYJ", "spans": [{"start": 7, "end": 65, "label": "secret"}]}
-{"text": "Bearer tokenはBearer vKiBV97QiX3z7XkF8HlbsuqvYK8sY4vrです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer vKiBV97QiX3z7XkF8HlbsuqvYK8sY4vrです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "携帯番号：050-2203-8272", "spans": [{"start": 5, "end": 18, "label": "private_phone"}]}
 {"text": "パスワード：pk_test_8xKIW3CCEDzHMPA1wI1az69M", "spans": [{"start": 6, "end": 38, "label": "secret"}]}
 {"text": "折り返し先：050-3140-1626", "spans": [{"start": 6, "end": 19, "label": "private_phone"}]}
@@ -403,7 +403,7 @@
 {"text": "メール：ken-suzuki659@example.test", "spans": [{"start": 4, "end": 30, "label": "private_email"}]}
 {"text": "連絡先は050-1947-3974です。", "spans": [{"start": 4, "end": 17, "label": "private_phone"}]}
 {"text": "請求書の送付先：taro.sato287@example.jp", "spans": [{"start": 8, "end": 31, "label": "private_email"}]}
-{"text": "Bearer tokenはBearer ZHIbpNFWPma89Vr6RrCVxRFlCUyzFi6eです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer ZHIbpNFWPma89Vr6RrCVxRFlCUyzFi6eです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "taro.sato494@example.jp へ確認してください。", "spans": [{"start": 0, "end": 23, "label": "private_email"}]}
 {"text": "折り返し先：090-2511-8677", "spans": [{"start": 6, "end": 19, "label": "private_phone"}]}
 {"text": "請求書の送付先：sample-sato792@example.test", "spans": [{"start": 8, "end": 35, "label": "private_email"}]}
@@ -586,7 +586,7 @@
 {"text": "以下のURLを開いてください：https://example.test/verify/user-8715?token=fMYSahJumfl7", "spans": [{"start": 15, "end": 71, "label": "private_url"}]}
 {"text": "パスワード：api_r1Xrp97OI9HCFgpFOmaQfl1UqSEX", "spans": [{"start": 6, "end": 38, "label": "secret"}]}
 {"text": "担当者のメールはsample_tanaka704@example.invalid、電話は別途確認します。", "spans": [{"start": 8, "end": 40, "label": "private_email"}]}
-{"text": "Bearer tokenはBearer VSYBOsio2qDFGbXR3BCaNESS3EoGO59xです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer VSYBOsio2qDFGbXR3BCaNESS3EoGO59xです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "携帯番号：070-5705-5774", "spans": [{"start": 5, "end": 18, "label": "private_phone"}]}
 {"text": "以下のURLを開いてください：https://privacy.example.invalid/download/user-3800?token=iUeCOhjlHn44", "spans": [{"start": 15, "end": 84, "label": "private_url"}]}
 {"text": "メール：hanako-sato950@example.test", "spans": [{"start": 4, "end": 31, "label": "private_email"}]}
@@ -607,16 +607,16 @@
 {"text": "メール：demo-tanaka836@example.invalid", "spans": [{"start": 4, "end": 34, "label": "private_email"}]}
 {"text": "環境変数にPRIVATE_API_KEY=api_jFGzkr3f4Z8TgOp9YXyQtzMhjjnmを保存しないでください。", "spans": [{"start": 21, "end": 53, "label": "secret"}]}
 {"text": "連絡先は070-5783-4369です。", "spans": [{"start": 4, "end": 17, "label": "private_phone"}]}
-{"text": "Bearer tokenはBearer h8XoqvDjqV7ZmZ2opzpiJMzDNrliupTVです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer h8XoqvDjqV7ZmZ2opzpiJMzDNrliupTVです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "本人確認URL：https://privacy.example.invalid/orders/test-8691?token=LIfhzpGzZHN3", "spans": [{"start": 8, "end": 75, "label": "private_url"}]}
 {"text": "携帯番号：050-3260-3036", "spans": [{"start": 5, "end": 18, "label": "private_phone"}]}
 {"text": "担当者の電話は080-6904-9495、メールは別途確認します。", "spans": [{"start": 7, "end": 20, "label": "private_phone"}]}
 {"text": "確認URL：https://example.invalid/download/R20260503?token=KJpzW8gl4hyo", "spans": [{"start": 6, "end": 67, "label": "private_url"}]}
 {"text": "連絡先メールはyumi_kobayashi038@example.testです。", "spans": [{"start": 7, "end": 37, "label": "private_email"}]}
 {"text": "APIキー：8Wjrim652sfuhm2n.fHRlqPPiO72w6gao3JNVpV0D.q6pjJVPCX8H8qADY", "spans": [{"start": 6, "end": 64, "label": "secret"}]}
-{"text": "Bearer tokenはBearer bpZ0si6G7SHftZ2VIpDeOcvq2lkXsBrUです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer bpZ0si6G7SHftZ2VIpDeOcvq2lkXsBrUです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "注文詳細はhttps://example.invalid/download/user-7653です。", "spans": [{"start": 5, "end": 47, "label": "private_url"}]}
-{"text": "Bearer tokenはBearer dkTHQO5Mze2VC2cpGzYzUNH2i4txvGrvです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer dkTHQO5Mze2VC2cpGzYzUNH2i4txvGrvです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "以下のURLを開いてください：https://example.invalid/verify/R20261112", "spans": [{"start": 15, "end": 55, "label": "private_url"}]}
 {"text": "請求書の送付先：hanako_tanaka238@example.test", "spans": [{"start": 8, "end": 37, "label": "private_email"}]}
 {"text": "担当者のメールはyumi_kobayashi044@example.jp、電話は別途確認します。", "spans": [{"start": 8, "end": 36, "label": "private_email"}]}
@@ -1197,7 +1197,7 @@
 {"text": "連絡先メールはsample-tanaka521@example.invalidです。", "spans": [{"start": 7, "end": 39, "label": "private_email"}]}
 {"text": "電話：050-7773-3922", "spans": [{"start": 3, "end": 16, "label": "private_phone"}]}
 {"text": "https://example.test/accounts/R20260126 を社内で共有しないでください。", "spans": [{"start": 0, "end": 39, "label": "private_url"}]}
-{"text": "Bearer tokenはBearer cJePfo42E9vWBy0iMl2Av3aGP3vRqM4Uです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer cJePfo42E9vWBy0iMl2Av3aGP3vRqM4Uです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "携帯番号：080-4312-6623", "spans": [{"start": 5, "end": 18, "label": "private_phone"}]}
 {"text": "本人確認URL：https://example.invalid/tickets/test-5181", "spans": [{"start": 8, "end": 49, "label": "private_url"}]}
 {"text": "連絡先は090-6126-3391です。", "spans": [{"start": 4, "end": 17, "label": "private_phone"}]}
@@ -1220,7 +1220,7 @@
 {"text": "担当者の電話は070-3799-1586、メールは別途確認します。", "spans": [{"start": 7, "end": 20, "label": "private_phone"}]}
 {"text": "環境変数にPRIVATE_API_KEY=rhSXQOgGiUE4nXHv.DRbfOwwa4wR3LPMLBIPkEQgW.cBEOR3pYCKMPsiX8を保存しないでください。", "spans": [{"start": 21, "end": 79, "label": "secret"}]}
 {"text": "yumi.tanaka516@example.invalid へ確認してください。", "spans": [{"start": 0, "end": 30, "label": "private_email"}]}
-{"text": "Bearer tokenはBearer i6LiexQ2bfBEtiiE7Kh9ulQjdRMeFliTです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer i6LiexQ2bfBEtiiE7Kh9ulQjdRMeFliTです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "本人確認URL：https://privacy.example.invalid/tickets/test-6842", "spans": [{"start": 8, "end": 57, "label": "private_url"}]}
 {"text": "注文詳細はhttps://privacy.example.invalid/orders/user-5256?token=E1r3EVWfXU6bです。", "spans": [{"start": 5, "end": 72, "label": "private_url"}]}
 {"text": "https://example.test/download/test-5381 を社内で共有しないでください。", "spans": [{"start": 0, "end": 39, "label": "private_url"}]}
@@ -1258,7 +1258,7 @@
 {"text": "以下のURLを開いてください：https://example.test/orders/user-2555", "spans": [{"start": 15, "end": 52, "label": "private_url"}]}
 {"text": "確認URL：https://example.test/tickets/user-3802?token=kHqBcGJ8TfbT", "spans": [{"start": 6, "end": 63, "label": "private_url"}]}
 {"text": "パスワード：sk-test-OwIAbXo5r51kU5AGrF8p0rES", "spans": [{"start": 6, "end": 38, "label": "secret"}]}
-{"text": "Bearer tokenはBearer 0sS5I25GbihTKmMGCxcRgyu12ewAqpiyです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer 0sS5I25GbihTKmMGCxcRgyu12ewAqpiyです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "注文詳細はhttps://privacy.example.invalid/tickets/user-2415です。", "spans": [{"start": 5, "end": 54, "label": "private_url"}]}
 {"text": "請求書の送付先：sample_yamada676@example.jp", "spans": [{"start": 8, "end": 35, "label": "private_email"}]}
 {"text": "電話：090-6657-0931", "spans": [{"start": 3, "end": 16, "label": "private_phone"}]}
@@ -1322,7 +1322,7 @@
 {"text": "APIキー：api_uDcBXn7YhTuRAfeWXLWwZrQ1B1Yr", "spans": [{"start": 6, "end": 38, "label": "secret"}]}
 {"text": "請求書の送付先：sample.suzuki395@example.jp", "spans": [{"start": 8, "end": 35, "label": "private_email"}]}
 {"text": "環境変数にPRIVATE_API_KEY=pk_test_R6LCk3hFdxxROAdCZBywm0rIを保存しないでください。", "spans": [{"start": 21, "end": 53, "label": "secret"}]}
-{"text": "Bearer tokenはBearer dcADTk0EB1RLCb3ZJbkkOfXHeHXIHatxです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer dcADTk0EB1RLCb3ZJbkkOfXHeHXIHatxです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "担当者のメールはhanako-suzuki874@example.invalid、電話は別途確認します。", "spans": [{"start": 8, "end": 40, "label": "private_email"}]}
 {"text": "連絡先は050-0855-6349です。", "spans": [{"start": 4, "end": 17, "label": "private_phone"}]}
 {"text": "確認URL：https://example.invalid/verify/test-9141", "spans": [{"start": 6, "end": 46, "label": "private_url"}]}
@@ -1341,11 +1341,11 @@
 {"text": "確認URL：https://example.test/orders/user-2460?token=diOSkOToF4Ir", "spans": [{"start": 6, "end": 62, "label": "private_url"}]}
 {"text": "以下のURLを開いてください：https://example.invalid/orders/user-6827", "spans": [{"start": 15, "end": 55, "label": "private_url"}]}
 {"text": "確認URL：https://example.test/accounts/R20261125?token=N8YsyhmenOTJ", "spans": [{"start": 6, "end": 64, "label": "private_url"}]}
-{"text": "Bearer tokenはBearer T1o9RkAcI5Kq1IEdsqyPwmEjMpZqqFYYです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer T1o9RkAcI5Kq1IEdsqyPwmEjMpZqqFYYです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "請求書の送付先：yumi-tanaka032@example.invalid", "spans": [{"start": 8, "end": 38, "label": "private_email"}]}
 {"text": "以下のURLを開いてください：https://example.test/download/user-0580", "spans": [{"start": 15, "end": 54, "label": "private_url"}]}
 {"text": "メール：ken-yamada476@example.jp", "spans": [{"start": 4, "end": 28, "label": "private_email"}]}
-{"text": "Bearer tokenはBearer mjQt4FCtIPpQ5vBDbJwBTSbHBl74lA5Yです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer mjQt4FCtIPpQ5vBDbJwBTSbHBl74lA5Yです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "確認URL：https://example.test/download/test-8697", "spans": [{"start": 6, "end": 45, "label": "private_url"}]}
 {"text": "APIキー：Bearer 7Wz3jERqkdEYQNAs9DNkKGkuIuShW6Zl", "spans": [{"start": 6, "end": 45, "label": "secret"}]}
 {"text": "https://privacy.example.invalid/tickets/test-6598?token=2tF1MtJPLKOU を社内で共有しないでください。", "spans": [{"start": 0, "end": 68, "label": "private_url"}]}
@@ -1473,7 +1473,7 @@
 {"text": "Bearer tokenはsk-test-xL5J9tTMrxpH8heoq7GUZSkEです。", "spans": [{"start": 13, "end": 45, "label": "secret"}]}
 {"text": "連絡先は050-6136-7093です。", "spans": [{"start": 4, "end": 17, "label": "private_phone"}]}
 {"text": "連絡先は050-9305-2248です。", "spans": [{"start": 4, "end": 17, "label": "private_phone"}]}
-{"text": "Bearer tokenはBearer idfKgkrAbUmMhPezBbnwckyEGk6fTPvHです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer idfKgkrAbUmMhPezBbnwckyEGk6fTPvHです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "パスワード：api_4jxD4T2ZjjxrwXJLgM7BSuvAHvPI", "spans": [{"start": 6, "end": 38, "label": "secret"}]}
 {"text": "以下のURLを開いてください：https://privacy.example.invalid/tickets/R20261114?token=rfDjDVFVkzZt", "spans": [{"start": 15, "end": 83, "label": "private_url"}]}
 {"text": "ken-suzuki220@example.invalid へ確認してください。", "spans": [{"start": 0, "end": 29, "label": "private_email"}]}
@@ -1492,7 +1492,7 @@
 {"text": "注文詳細はhttps://example.test/verify/R20260124です。", "spans": [{"start": 5, "end": 42, "label": "private_url"}]}
 {"text": "環境変数にPRIVATE_API_KEY=NgFSK8dEqcwfyzD5.gNTRoucQ0qEBK8NSS5qfdYSa.uMRKq7WAp7z14tRiを保存しないでください。", "spans": [{"start": 21, "end": 79, "label": "secret"}]}
 {"text": "確認URL：https://privacy.example.invalid/tickets/user-8274", "spans": [{"start": 6, "end": 55, "label": "private_url"}]}
-{"text": "Bearer tokenはBearer LNcEWh7jIaOohIUAItbbE31XyzH1NgKwです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer LNcEWh7jIaOohIUAItbbE31XyzH1NgKwです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "連絡先は070-1493-8126です。", "spans": [{"start": 4, "end": 17, "label": "private_phone"}]}
 {"text": "折り返し先：06-6733-3203", "spans": [{"start": 6, "end": 18, "label": "private_phone"}]}
 {"text": "担当者のメールはsample-kobayashi079@example.test、電話は別途確認します。", "spans": [{"start": 8, "end": 40, "label": "private_email"}]}
@@ -1609,7 +1609,7 @@
 {"text": "確認URL：https://example.invalid/tickets/user-1765", "spans": [{"start": 6, "end": 47, "label": "private_url"}]}
 {"text": "連絡先は080-8879-8515です。", "spans": [{"start": 4, "end": 17, "label": "private_phone"}]}
 {"text": "連絡先は080-3853-3998です。", "spans": [{"start": 4, "end": 17, "label": "private_phone"}]}
-{"text": "Bearer tokenはBearer JRSQSEnQQ97geCQXfP3tpgqB6DDQeioEです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer JRSQSEnQQ97geCQXfP3tpgqB6DDQeioEです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "確認URL：https://example.invalid/tickets/R20260104?token=6kIO8XSRrK7Y", "spans": [{"start": 6, "end": 66, "label": "private_url"}]}
 {"text": "以下のURLを開いてください：https://example.invalid/download/R20261005", "spans": [{"start": 15, "end": 57, "label": "private_url"}]}
 {"text": "請求書の送付先：taro_tanaka027@example.invalid", "spans": [{"start": 8, "end": 38, "label": "private_email"}]}
@@ -1664,7 +1664,7 @@
 {"text": "以下のURLを開いてください：https://example.test/verify/test-4407?token=M7yfYnb3y0nk", "spans": [{"start": 15, "end": 71, "label": "private_url"}]}
 {"text": "本人確認URL：https://privacy.example.invalid/orders/test-1982", "spans": [{"start": 8, "end": 56, "label": "private_url"}]}
 {"text": "電話：03-9375-8713", "spans": [{"start": 3, "end": 15, "label": "private_phone"}]}
-{"text": "Bearer tokenはBearer y5NFdngthwqrpJKN6auASDJl04Y4ZzNpです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer y5NFdngthwqrpJKN6auASDJl04Y4ZzNpです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "携帯番号：070-9245-8178", "spans": [{"start": 5, "end": 18, "label": "private_phone"}]}
 {"text": "担当者のメールはhanako-sato651@example.test、電話は別途確認します。", "spans": [{"start": 8, "end": 35, "label": "private_email"}]}
 {"text": "請求書の送付先：demo.suzuki373@example.invalid", "spans": [{"start": 8, "end": 38, "label": "private_email"}]}
@@ -1717,7 +1717,7 @@
 {"text": "パスワード：api_bySJ4TAZ1EVFtprGSL8aw30cabEf", "spans": [{"start": 6, "end": 38, "label": "secret"}]}
 {"text": "メール：hanako.tanaka982@example.test", "spans": [{"start": 4, "end": 33, "label": "private_email"}]}
 {"text": "https://example.test/accounts/R20261107 を社内で共有しないでください。", "spans": [{"start": 0, "end": 39, "label": "private_url"}]}
-{"text": "Bearer tokenはBearer YL06x0jnOLTAQbcbQnezhtchYxHETLuFです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer YL06x0jnOLTAQbcbQnezhtchYxHETLuFです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "APIキー：sk-test-WCRO3xTnquAigQKqrbibLtCy", "spans": [{"start": 6, "end": 38, "label": "secret"}]}
 {"text": "担当者のメールはhanako_kobayashi539@example.test、電話は別途確認します。", "spans": [{"start": 8, "end": 40, "label": "private_email"}]}
 {"text": "注文詳細はhttps://example.test/accounts/test-5013です。", "spans": [{"start": 5, "end": 44, "label": "private_url"}]}
@@ -1777,7 +1777,7 @@
 {"text": "メール：sample.kobayashi182@example.invalid", "spans": [{"start": 4, "end": 39, "label": "private_email"}]}
 {"text": "認証トークン：ZdVZv2nhhPjGQvQB.MxbfQ7EjqK2RtiP8yTxQamWC.I8U3FGWdXmZEJ1mu", "spans": [{"start": 7, "end": 65, "label": "secret"}]}
 {"text": "携帯番号：080-9084-9319", "spans": [{"start": 5, "end": 18, "label": "private_phone"}]}
-{"text": "Bearer tokenはBearer 75Ax6l1c4uMrutM7oIuYHnqwPmjaU0qHです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer 75Ax6l1c4uMrutM7oIuYHnqwPmjaU0qHです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "環境変数にPRIVATE_API_KEY=pk_test_3lsr06AA5mdxa78MEqz2RQ5gを保存しないでください。", "spans": [{"start": 21, "end": 53, "label": "secret"}]}
 {"text": "確認URL：https://privacy.example.invalid/verify/R20260717", "spans": [{"start": 6, "end": 54, "label": "private_url"}]}
 {"text": "担当者の電話は080-6985-4591、メールは別途確認します。", "spans": [{"start": 7, "end": 20, "label": "private_phone"}]}
@@ -1791,9 +1791,9 @@
 {"text": "電話：080-3801-9920", "spans": [{"start": 3, "end": 16, "label": "private_phone"}]}
 {"text": "折り返し先：090-5795-4161", "spans": [{"start": 6, "end": 19, "label": "private_phone"}]}
 {"text": "Bearer tokenはi7FtqLOx8NUjxVrU.frc1ggaI9GOUigBpPOpyy9fG.90GfOCXDMkKD3IFvです。", "spans": [{"start": 13, "end": 71, "label": "secret"}]}
-{"text": "Bearer tokenはBearer 0LQUdbg1x7SelzFZndkMByrHQmq7Zhbnです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer 0LQUdbg1x7SelzFZndkMByrHQmq7Zhbnです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "携帯番号：090-5028-9225", "spans": [{"start": 5, "end": 18, "label": "private_phone"}]}
-{"text": "Bearer tokenはBearer Ub6gM87wTx9ASCA3lINIOOWTVw38wAgqです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer Ub6gM87wTx9ASCA3lINIOOWTVw38wAgqです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "電話：070-3600-1021", "spans": [{"start": 3, "end": 16, "label": "private_phone"}]}
 {"text": "担当者のメールはtaro-tanaka125@example.test、電話は別途確認します。", "spans": [{"start": 8, "end": 35, "label": "private_email"}]}
 {"text": "連絡先は080-1455-6910です。", "spans": [{"start": 4, "end": 17, "label": "private_phone"}]}
@@ -2011,7 +2011,7 @@
 {"text": "確認URL：https://example.test/tickets/test-3115?token=aa27sMqy7AJ5", "spans": [{"start": 6, "end": 63, "label": "private_url"}]}
 {"text": "環境変数にPRIVATE_API_KEY=api_nphlywAajrHIskfFhPN8ZKOFsvPLを保存しないでください。", "spans": [{"start": 21, "end": 53, "label": "secret"}]}
 {"text": "担当者の電話は050-9964-1497、メールは別途確認します。", "spans": [{"start": 7, "end": 20, "label": "private_phone"}]}
-{"text": "Bearer tokenはBearer dyi394r1JGIGe5H0Fhcik2BR5gd57UYGです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer dyi394r1JGIGe5H0Fhcik2BR5gd57UYGです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "本人確認URL：https://privacy.example.invalid/verify/R20261205", "spans": [{"start": 8, "end": 56, "label": "private_url"}]}
 {"text": "注文詳細はhttps://privacy.example.invalid/accounts/user-2486です。", "spans": [{"start": 5, "end": 55, "label": "private_url"}]}
 {"text": "Bearer tokenはpk_test_OR54VVHlwnabcBphHyve5UYLです。", "spans": [{"start": 13, "end": 45, "label": "secret"}]}
@@ -2102,7 +2102,7 @@
 {"text": "連絡先は03-0510-5991です。", "spans": [{"start": 4, "end": 16, "label": "private_phone"}]}
 {"text": "APIキー：sk-test-9B95YUHEl3VpYyooKiKax4AX", "spans": [{"start": 6, "end": 38, "label": "secret"}]}
 {"text": "yumi-tanaka030@example.test へ確認してください。", "spans": [{"start": 0, "end": 27, "label": "private_email"}]}
-{"text": "Bearer tokenはBearer JcXATblzJn0WtlxsGzxfmC1BbQQfFOMtです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer JcXATblzJn0WtlxsGzxfmC1BbQQfFOMtです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "Bearer tokenはsk-test-RHf7iwZxumD4wGY9OVg3kYp0です。", "spans": [{"start": 13, "end": 45, "label": "secret"}]}
 {"text": "認証トークン：sk-test-LkPNSJXwhgUxZfhHoCV9twPB", "spans": [{"start": 7, "end": 39, "label": "secret"}]}
 {"text": "環境変数にPRIVATE_API_KEY=api_KGW95V6DZRv5iYjXnMtmal6D419Fを保存しないでください。", "spans": [{"start": 21, "end": 53, "label": "secret"}]}
@@ -2112,7 +2112,7 @@
 {"text": "担当者の電話は050-0953-5917、メールは別途確認します。", "spans": [{"start": 7, "end": 20, "label": "private_phone"}]}
 {"text": "連絡先メールはdemo.kobayashi365@example.invalidです。", "spans": [{"start": 7, "end": 40, "label": "private_email"}]}
 {"text": "https://privacy.example.invalid/orders/test-5284 を社内で共有しないでください。", "spans": [{"start": 0, "end": 48, "label": "private_url"}]}
-{"text": "Bearer tokenはBearer TvsN7cFMEr5x3r0mduqcYfVdgPhiWO6Fです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer TvsN7cFMEr5x3r0mduqcYfVdgPhiWO6Fです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "確認URL：https://example.invalid/orders/user-1329?token=9rsFsv53HHol", "spans": [{"start": 6, "end": 65, "label": "private_url"}]}
 {"text": "以下のURLを開いてください：https://example.invalid/tickets/user-2631", "spans": [{"start": 15, "end": 56, "label": "private_url"}]}
 {"text": "以下のURLを開いてください：https://privacy.example.invalid/orders/test-0340", "spans": [{"start": 15, "end": 63, "label": "private_url"}]}
@@ -2136,7 +2136,7 @@
 {"text": "電話：050-9945-5030", "spans": [{"start": 3, "end": 16, "label": "private_phone"}]}
 {"text": "メール：demo-sato063@example.test", "spans": [{"start": 4, "end": 29, "label": "private_email"}]}
 {"text": "メール：sample.yamada445@example.invalid", "spans": [{"start": 4, "end": 36, "label": "private_email"}]}
-{"text": "Bearer tokenはBearer TywJxyHEYc3oX3EQmjBzFbX9WG0IDcTSです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer TywJxyHEYc3oX3EQmjBzFbX9WG0IDcTSです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "Bearer tokenはsk-test-jVmhe3wfIDoFHHCx71r3kqKNです。", "spans": [{"start": 13, "end": 45, "label": "secret"}]}
 {"text": "認証トークン：pk_test_JjodGTdxUq3mXZdRRzKXvlVC", "spans": [{"start": 7, "end": 39, "label": "secret"}]}
 {"text": "電話：070-0251-4877", "spans": [{"start": 3, "end": 16, "label": "private_phone"}]}
@@ -2194,7 +2194,7 @@
 {"text": "電話：050-3104-8225", "spans": [{"start": 3, "end": 16, "label": "private_phone"}]}
 {"text": "連絡先は03-1047-5428です。", "spans": [{"start": 4, "end": 16, "label": "private_phone"}]}
 {"text": "連絡先メールはsample_tanaka394@example.invalidです。", "spans": [{"start": 7, "end": 39, "label": "private_email"}]}
-{"text": "Bearer tokenはBearer Of0q41ZnjhzL1wRpyV3lMezcAerYwT6Uです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer Of0q41ZnjhzL1wRpyV3lMezcAerYwT6Uです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "以下のURLを開いてください：https://example.test/download/R20261228?token=U7ZGZxxEWyds", "spans": [{"start": 15, "end": 73, "label": "private_url"}]}
 {"text": "パスワード：jnaESMG4zSydtvRg.1F1PGx5QxC0y74JelmYwiyHb.gbkdyxfOYPRnJd7F", "spans": [{"start": 6, "end": 64, "label": "secret"}]}
 {"text": "本人確認URL：https://example.invalid/orders/user-6278", "spans": [{"start": 8, "end": 48, "label": "private_url"}]}
@@ -2598,7 +2598,7 @@
 {"text": "環境変数にPRIVATE_API_KEY=api_YgS3CMwBosU7PSkYnHJ64OC5wR8qを保存しないでください。", "spans": [{"start": 21, "end": 53, "label": "secret"}]}
 {"text": "Bearer tokenはsk-test-WetmMyJh3RiHu4lPNY8OQ5ZUです。", "spans": [{"start": 13, "end": 45, "label": "secret"}]}
 {"text": "連絡先は090-5208-7748です。", "spans": [{"start": 4, "end": 17, "label": "private_phone"}]}
-{"text": "Bearer tokenはBearer ji1DSmjFeiGBZu9Z89sx5NFIRFwmuj3jです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer ji1DSmjFeiGBZu9Z89sx5NFIRFwmuj3jです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "請求書の送付先：yumi-suzuki511@example.test", "spans": [{"start": 8, "end": 35, "label": "private_email"}]}
 {"text": "以下のURLを開いてください：https://example.invalid/download/R20260816", "spans": [{"start": 15, "end": 57, "label": "private_url"}]}
 {"text": "電話：050-0834-9965", "spans": [{"start": 3, "end": 16, "label": "private_phone"}]}
@@ -2606,7 +2606,7 @@
 {"text": "パスワード：Bearer sAAfurrYLCfwjp0NYfkMoOqyfbWJDXbV", "spans": [{"start": 6, "end": 45, "label": "secret"}]}
 {"text": "連絡先は050-4141-4694です。", "spans": [{"start": 4, "end": 17, "label": "private_phone"}]}
 {"text": "担当者のメールはsample-yamada862@example.invalid、電話は別途確認します。", "spans": [{"start": 8, "end": 40, "label": "private_email"}]}
-{"text": "Bearer tokenはBearer uiuAbg2yMeOcfMrbneTrucFy17RhPdduです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer uiuAbg2yMeOcfMrbneTrucFy17RhPdduです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "https://example.invalid/accounts/test-2743 を社内で共有しないでください。", "spans": [{"start": 0, "end": 42, "label": "private_url"}]}
 {"text": "請求書の送付先：taro-tanaka440@example.test", "spans": [{"start": 8, "end": 35, "label": "private_email"}]}
 {"text": "連絡先メールはhanako-suzuki474@example.jpです。", "spans": [{"start": 7, "end": 34, "label": "private_email"}]}
@@ -2681,7 +2681,7 @@
 {"text": "環境変数にPRIVATE_API_KEY=pk_test_60TzcrLQeLh319nx8PJ718caを保存しないでください。", "spans": [{"start": 21, "end": 53, "label": "secret"}]}
 {"text": "請求書の送付先：sample.sato194@example.jp", "spans": [{"start": 8, "end": 33, "label": "private_email"}]}
 {"text": "担当者のメールはdemo-kobayashi513@example.jp、電話は別途確認します。", "spans": [{"start": 8, "end": 36, "label": "private_email"}]}
-{"text": "Bearer tokenはBearer I7u4WUWn6aDPEGDrH89gG6swGfWfufZqです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer I7u4WUWn6aDPEGDrH89gG6swGfWfufZqです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "APIキー：Bearer eRA39Zpb3U1BAnCjTK56ziIDt7CLPvDk", "spans": [{"start": 6, "end": 45, "label": "secret"}]}
 {"text": "連絡先は06-6622-7994です。", "spans": [{"start": 4, "end": 16, "label": "private_phone"}]}
 {"text": "本人確認URL：https://example.invalid/download/R20260705", "spans": [{"start": 8, "end": 50, "label": "private_url"}]}
@@ -2754,10 +2754,10 @@
 {"text": "担当者のメールはyumi_sato253@example.jp、電話は別途確認します。", "spans": [{"start": 8, "end": 31, "label": "private_email"}]}
 {"text": "認証トークン：api_9YvYvQUENOby66d1TZUtpV2SpWW3", "spans": [{"start": 7, "end": 39, "label": "secret"}]}
 {"text": "請求書の送付先：taro-suzuki243@example.invalid", "spans": [{"start": 8, "end": 38, "label": "private_email"}]}
-{"text": "Bearer tokenはBearer CQGE3dPisvKYL82ZeEXjE9zBSbGH7ZtMです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer CQGE3dPisvKYL82ZeEXjE9zBSbGH7ZtMです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "APIキー：Tdw6XKRJ1LHsFyzv.VPKZ5PNJF5E4z1oRx5VgtDdw.jiBJVs8ITkXXNF13", "spans": [{"start": 6, "end": 64, "label": "secret"}]}
 {"text": "携帯番号：03-4798-5181", "spans": [{"start": 5, "end": 17, "label": "private_phone"}]}
-{"text": "Bearer tokenはBearer N2TqgJ9Ux7FxPk5uFixEvCofHtNvyrFRです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer N2TqgJ9Ux7FxPk5uFixEvCofHtNvyrFRです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "電話：03-3511-7673", "spans": [{"start": 3, "end": 15, "label": "private_phone"}]}
 {"text": "認証トークン：4KSoQT5Yb33l999Y.SwpBlJyjU2h6bD2yVg55haD8.hATUFbdqFvVHR5wU", "spans": [{"start": 7, "end": 65, "label": "secret"}]}
 {"text": "環境変数にPRIVATE_API_KEY=api_QsGkZhZNcrlRceFHwHMY9MqK3l9gを保存しないでください。", "spans": [{"start": 21, "end": 53, "label": "secret"}]}
@@ -2784,9 +2784,9 @@
 {"text": "Bearer tokenはpk_test_Jd6Y4osf4M9bL60JI9Hl5fYIです。", "spans": [{"start": 13, "end": 45, "label": "secret"}]}
 {"text": "連絡先は050-5969-7401です。", "spans": [{"start": 4, "end": 17, "label": "private_phone"}]}
 {"text": "連絡先は090-0206-1468です。", "spans": [{"start": 4, "end": 17, "label": "private_phone"}]}
-{"text": "Bearer tokenはBearer cAhu2LNxxB1f6Vi4F5OyfOjyyjvF51NAです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer cAhu2LNxxB1f6Vi4F5OyfOjyyjvF51NAです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "携帯番号：080-5605-7658", "spans": [{"start": 5, "end": 18, "label": "private_phone"}]}
-{"text": "Bearer tokenはBearer ZZM2UsvdnJeDm7N9NrjDKk1hOJpQIiluです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer ZZM2UsvdnJeDm7N9NrjDKk1hOJpQIiluです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "連絡先メールはdemo-sato456@example.testです。", "spans": [{"start": 7, "end": 32, "label": "private_email"}]}
 {"text": "https://example.test/accounts/test-1463?token=TSxgOcvESWLO を社内で共有しないでください。", "spans": [{"start": 0, "end": 58, "label": "private_url"}]}
 {"text": "電話：03-9642-9847", "spans": [{"start": 3, "end": 15, "label": "private_phone"}]}
@@ -2846,7 +2846,7 @@
 {"text": "担当者のメールはyumi.suzuki697@example.invalid、電話は別途確認します。", "spans": [{"start": 8, "end": 38, "label": "private_email"}]}
 {"text": "以下のURLを開いてください：https://privacy.example.invalid/verify/user-7012", "spans": [{"start": 15, "end": 63, "label": "private_url"}]}
 {"text": "担当者の電話は03-6251-4141、メールは別途確認します。", "spans": [{"start": 7, "end": 19, "label": "private_phone"}]}
-{"text": "Bearer tokenはBearer tR7EJIlc8vbP0dO9lWDdEHRDm15tZ0pLです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer tR7EJIlc8vbP0dO9lWDdEHRDm15tZ0pLです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "以下のURLを開いてください：https://example.invalid/tickets/R20260207", "spans": [{"start": 15, "end": 56, "label": "private_url"}]}
 {"text": "連絡先メールはhanako-tanaka810@example.invalidです。", "spans": [{"start": 7, "end": 39, "label": "private_email"}]}
 {"text": "認証トークン：Bearer M4G4xOF5fN6ZaWrkiEzrQHSrVntuwLOj", "spans": [{"start": 7, "end": 46, "label": "secret"}]}
@@ -2900,11 +2900,11 @@
 {"text": "請求書の送付先：ken-kobayashi498@example.jp", "spans": [{"start": 8, "end": 35, "label": "private_email"}]}
 {"text": "請求書の送付先：taro.sato099@example.invalid", "spans": [{"start": 8, "end": 36, "label": "private_email"}]}
 {"text": "携帯番号：050-0719-4150", "spans": [{"start": 5, "end": 18, "label": "private_phone"}]}
-{"text": "Bearer tokenはBearer aewSVYjAGCfPg8ufNbUGs3LS11OjeP6lです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer aewSVYjAGCfPg8ufNbUGs3LS11OjeP6lです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "パスワード：sk-test-HRf0iMtolf5nggfpjceUZM31", "spans": [{"start": 6, "end": 38, "label": "secret"}]}
-{"text": "Bearer tokenはBearer 6GB9IMtSfo26tmt7A43ya9ctMBZMssn5です。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer 6GB9IMtSfo26tmt7A43ya9ctMBZMssn5です。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "メール：hanako_tanaka566@example.jp", "spans": [{"start": 4, "end": 31, "label": "private_email"}]}
-{"text": "Bearer tokenはBearer jwnYIpf6uxwKyXqoETkfyQwWMtRCpvPoです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer jwnYIpf6uxwKyXqoETkfyQwWMtRCpvPoです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "確認URL：https://example.invalid/orders/R20261006?token=C9cyZ9sqQYZ0", "spans": [{"start": 6, "end": 65, "label": "private_url"}]}
 {"text": "確認URL：https://privacy.example.invalid/download/R20260404", "spans": [{"start": 6, "end": 56, "label": "private_url"}]}
 {"text": "連絡先メールはken.yamada851@example.jpです。", "spans": [{"start": 7, "end": 31, "label": "private_email"}]}
@@ -3049,7 +3049,7 @@
 {"text": "認証トークン：Bearer TSkmmkY3JxYu4bRFX7bGpYljWrFnXL6v", "spans": [{"start": 7, "end": 46, "label": "secret"}]}
 {"text": "認証トークン：api_h7RM1OXngUvFSsyYHi8SkmWA5MHI", "spans": [{"start": 7, "end": 39, "label": "secret"}]}
 {"text": "注文詳細はhttps://example.invalid/accounts/user-2040です。", "spans": [{"start": 5, "end": 47, "label": "private_url"}]}
-{"text": "Bearer tokenはBearer kQMQOkFPk1vDxrO3RTxU9t5xTlt71J3aです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer kQMQOkFPk1vDxrO3RTxU9t5xTlt71J3aです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "環境変数にPRIVATE_API_KEY=api_M2lnpST64VS45Zx4jtxPrDukdYT7を保存しないでください。", "spans": [{"start": 21, "end": 53, "label": "secret"}]}
 {"text": "メール：sample_sato163@example.test", "spans": [{"start": 4, "end": 31, "label": "private_email"}]}
 {"text": "担当者の電話は050-2094-3538、メールは別途確認します。", "spans": [{"start": 7, "end": 20, "label": "private_phone"}]}
@@ -3303,7 +3303,7 @@
 {"text": "担当者のメールはsample.sato032@example.test、電話は別途確認します。", "spans": [{"start": 8, "end": 35, "label": "private_email"}]}
 {"text": "担当者の電話は090-5353-4016、メールは別途確認します。", "spans": [{"start": 7, "end": 20, "label": "private_phone"}]}
 {"text": "https://privacy.example.invalid/download/test-3216?token=5yeoM8cou0As を社内で共有しないでください。", "spans": [{"start": 0, "end": 69, "label": "private_url"}]}
-{"text": "Bearer tokenはBearer qqe3oweQGAgEPJnK2ajWsyxfamQ8WvLPです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer qqe3oweQGAgEPJnK2ajWsyxfamQ8WvLPです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "連絡先メールはhanako-suzuki595@example.jpです。", "spans": [{"start": 7, "end": 34, "label": "private_email"}]}
 {"text": "環境変数にPRIVATE_API_KEY=pk_test_DvMIvHlCW2L114wb13TfatgIを保存しないでください。", "spans": [{"start": 21, "end": 53, "label": "secret"}]}
 {"text": "請求書の送付先：yumi_kobayashi662@example.jp", "spans": [{"start": 8, "end": 36, "label": "private_email"}]}
@@ -3450,7 +3450,7 @@
 {"text": "APIキー：api_0X4qA4sk9sRQ3XktK4MS9SnJVXig", "spans": [{"start": 6, "end": 38, "label": "secret"}]}
 {"text": "環境変数にPRIVATE_API_KEY=pk_test_ZIRUzmrYvaIBnclxwnT6b9Ovを保存しないでください。", "spans": [{"start": 21, "end": 53, "label": "secret"}]}
 {"text": "パスワード：GBVo8aiTvzHoiVhn.sV1SnOmoSSKrTozOhboT286d.B4kvZ919okCuLqvZ", "spans": [{"start": 6, "end": 64, "label": "secret"}]}
-{"text": "Bearer tokenはBearer AerdupqDWDvBle1x4svXLgPguxuWLzN5です。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer AerdupqDWDvBle1x4svXLgPguxuWLzN5です。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "パスワード：Bearer JqoNU52U7u3oix7opkAw3IJsUpoUneYN", "spans": [{"start": 6, "end": 45, "label": "secret"}]}
 {"text": "taro.tanaka583@example.jp へ確認してください。", "spans": [{"start": 0, "end": 25, "label": "private_email"}]}
 {"text": "電話：070-3118-3590", "spans": [{"start": 3, "end": 16, "label": "private_phone"}]}
@@ -3536,7 +3536,7 @@
 {"text": "携帯番号：090-5839-9883", "spans": [{"start": 5, "end": 18, "label": "private_phone"}]}
 {"text": "本人確認URL：https://example.invalid/accounts/user-7547", "spans": [{"start": 8, "end": 50, "label": "private_url"}]}
 {"text": "https://privacy.example.invalid/verify/test-2286 を社内で共有しないでください。", "spans": [{"start": 0, "end": 48, "label": "private_url"}]}
-{"text": "Bearer tokenはBearer Cz5zj2GNGTYyf0KcTMkuzKGNX6j3LGAfです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer Cz5zj2GNGTYyf0KcTMkuzKGNX6j3LGAfです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "確認URL：https://example.test/download/R20260709", "spans": [{"start": 6, "end": 45, "label": "private_url"}]}
 {"text": "折り返し先：06-4909-2025", "spans": [{"start": 6, "end": 18, "label": "private_phone"}]}
 {"text": "連絡先は03-9501-8622です。", "spans": [{"start": 4, "end": 16, "label": "private_phone"}]}
@@ -3656,7 +3656,7 @@
 {"text": "担当者のメールはken_yamada685@example.invalid、電話は別途確認します。", "spans": [{"start": 8, "end": 37, "label": "private_email"}]}
 {"text": "担当者のメールはhanako.sato506@example.invalid、電話は別途確認します。", "spans": [{"start": 8, "end": 38, "label": "private_email"}]}
 {"text": "hanako-sato017@example.invalid へ確認してください。", "spans": [{"start": 0, "end": 30, "label": "private_email"}]}
-{"text": "Bearer tokenはBearer AeAUupJRREPn92BkReVFmb06Ns3vORMcです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer AeAUupJRREPn92BkReVFmb06Ns3vORMcです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "hanako_yamada125@example.invalid へ確認してください。", "spans": [{"start": 0, "end": 32, "label": "private_email"}]}
 {"text": "確認URL：https://privacy.example.invalid/accounts/R20260715", "spans": [{"start": 6, "end": 56, "label": "private_url"}]}
 {"text": "連絡先メールはken_tanaka292@example.testです。", "spans": [{"start": 7, "end": 33, "label": "private_email"}]}
@@ -3665,7 +3665,7 @@
 {"text": "担当者の電話は080-2836-1006、メールは別途確認します。", "spans": [{"start": 7, "end": 20, "label": "private_phone"}]}
 {"text": "https://example.test/verify/user-4709 を社内で共有しないでください。", "spans": [{"start": 0, "end": 37, "label": "private_url"}]}
 {"text": "環境変数にPRIVATE_API_KEY=GfGKLA740RTZXh7L.4QPsy2ADg5yhmY7vbWubzerx.1Rn38LePOocLtBoTを保存しないでください。", "spans": [{"start": 21, "end": 79, "label": "secret"}]}
-{"text": "Bearer tokenはBearer 2ykKnSEzlrxDu4d5GvcqLeruEjEeL6Jnです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer 2ykKnSEzlrxDu4d5GvcqLeruEjEeL6Jnです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "電話：050-0749-1877", "spans": [{"start": 3, "end": 16, "label": "private_phone"}]}
 {"text": "電話：080-1121-6240", "spans": [{"start": 3, "end": 16, "label": "private_phone"}]}
 {"text": "電話：050-9778-0297", "spans": [{"start": 3, "end": 16, "label": "private_phone"}]}
@@ -3818,7 +3818,7 @@
 {"text": "担当者のメールはhanako.sato350@example.jp、電話は別途確認します。", "spans": [{"start": 8, "end": 33, "label": "private_email"}]}
 {"text": "認証トークン：api_McOfAzoN6pfjAFDqGkcMV2H0H8SH", "spans": [{"start": 7, "end": 39, "label": "secret"}]}
 {"text": "連絡先は050-1392-0788です。", "spans": [{"start": 4, "end": 17, "label": "private_phone"}]}
-{"text": "Bearer tokenはBearer JRuTUjMr0Hik8pjEIKLFlXLbnZ8klGnAです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer JRuTUjMr0Hik8pjEIKLFlXLbnZ8klGnAです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "電話：06-7355-4189", "spans": [{"start": 3, "end": 15, "label": "private_phone"}]}
 {"text": "担当者の電話は070-0702-8700、メールは別途確認します。", "spans": [{"start": 7, "end": 20, "label": "private_phone"}]}
 {"text": "注文詳細はhttps://example.test/download/user-8004です。", "spans": [{"start": 5, "end": 44, "label": "private_url"}]}
@@ -3835,7 +3835,7 @@
 {"text": "電話：050-3792-8904", "spans": [{"start": 3, "end": 16, "label": "private_phone"}]}
 {"text": "本人確認URL：https://privacy.example.invalid/download/R20260502?token=68cVD7YdkRJs", "spans": [{"start": 8, "end": 77, "label": "private_url"}]}
 {"text": "確認URL：https://example.test/accounts/user-4967", "spans": [{"start": 6, "end": 45, "label": "private_url"}]}
-{"text": "Bearer tokenはBearer Bja18UXxQwgLmYL8EHVHuzYCTGZ4s024です。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer Bja18UXxQwgLmYL8EHVHuzYCTGZ4s024です。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "https://example.test/tickets/test-0341?token=KTsGleiolQHY を社内で共有しないでください。", "spans": [{"start": 0, "end": 57, "label": "private_url"}]}
 {"text": "確認URL：https://privacy.example.invalid/tickets/R20261111", "spans": [{"start": 6, "end": 55, "label": "private_url"}]}
 {"text": "請求書の送付先：taro.tanaka289@example.invalid", "spans": [{"start": 8, "end": 38, "label": "private_email"}]}
@@ -3865,7 +3865,7 @@
 {"text": "環境変数にPRIVATE_API_KEY=sk-test-bqXy95GVtCmOzi73MSwkOAT0を保存しないでください。", "spans": [{"start": 21, "end": 53, "label": "secret"}]}
 {"text": "本人確認URL：https://example.invalid/verify/R20261125", "spans": [{"start": 8, "end": 48, "label": "private_url"}]}
 {"text": "https://example.invalid/verify/R20261111?token=onlaCUPQv00Y を社内で共有しないでください。", "spans": [{"start": 0, "end": 59, "label": "private_url"}]}
-{"text": "Bearer tokenはBearer PmNhDboP524GJu91tNWQTgPXYEiOy8jwです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer PmNhDboP524GJu91tNWQTgPXYEiOy8jwです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "APIキー：yJ6ToIIraUyN8Fxn.MiIvc3yOpdfLf2PHQA2JE0Kz.omPqALdpNslcDLtm", "spans": [{"start": 6, "end": 64, "label": "secret"}]}
 {"text": "注文詳細はhttps://example.invalid/accounts/test-3367です。", "spans": [{"start": 5, "end": 47, "label": "private_url"}]}
 {"text": "連絡先は090-7333-9803です。", "spans": [{"start": 4, "end": 17, "label": "private_phone"}]}
@@ -4010,7 +4010,7 @@
 {"text": "連絡先は080-6389-8277です。", "spans": [{"start": 4, "end": 17, "label": "private_phone"}]}
 {"text": "携帯番号：03-4781-0902", "spans": [{"start": 5, "end": 17, "label": "private_phone"}]}
 {"text": "認証トークン：mKpyXJTxQTtedmTk.a4uTsdolUqF7A850MEWMQKui.6sZiaXx4CCzlbgms", "spans": [{"start": 7, "end": 65, "label": "secret"}]}
-{"text": "Bearer tokenはBearer kFGSEwqmPezqrAlhCloNyQgfl1l0ICxDです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer kFGSEwqmPezqrAlhCloNyQgfl1l0ICxDです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "連絡先は070-7018-8444です。", "spans": [{"start": 4, "end": 17, "label": "private_phone"}]}
 {"text": "担当者の電話は03-3745-6525、メールは別途確認します。", "spans": [{"start": 7, "end": 19, "label": "private_phone"}]}
 {"text": "担当者の電話は070-5046-4677、メールは別途確認します。", "spans": [{"start": 7, "end": 20, "label": "private_phone"}]}
@@ -4146,7 +4146,7 @@
 {"text": "請求書の送付先：demo-kobayashi989@example.test", "spans": [{"start": 8, "end": 38, "label": "private_email"}]}
 {"text": "パスワード：PMyEUyoAtcObQGK8.GZ9gh01cqceDHc5P3bzeHvIL.QFv9TFgEf6bucPMd", "spans": [{"start": 6, "end": 64, "label": "secret"}]}
 {"text": "連絡先は080-7506-4516です。", "spans": [{"start": 4, "end": 17, "label": "private_phone"}]}
-{"text": "Bearer tokenはBearer 68MVh52VM9KPJWEj2CIijDggbOXyx2eHです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer 68MVh52VM9KPJWEj2CIijDggbOXyx2eHです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "電話：090-5907-3759", "spans": [{"start": 3, "end": 16, "label": "private_phone"}]}
 {"text": "Bearer tokenはapi_bjQnUmRvc0YPNpXA3e090oSJ2Sseです。", "spans": [{"start": 13, "end": 45, "label": "secret"}]}
 {"text": "以下のURLを開いてください：https://privacy.example.invalid/accounts/user-1918?token=4v6hCwXwjnRi", "spans": [{"start": 15, "end": 84, "label": "private_url"}]}
@@ -4231,7 +4231,7 @@
 {"text": "パスワード：HH6X4QvxZyPVDYh5.CGls0468PyaozXXPqnXaA0rw.9mBW2Cm25BCnq3Lp", "spans": [{"start": 6, "end": 64, "label": "secret"}]}
 {"text": "認証トークン：Bearer Fq9v9rxVZUaqEfzKlgYZG45iNQfqSf7K", "spans": [{"start": 7, "end": 46, "label": "secret"}]}
 {"text": "折り返し先：080-1594-9677", "spans": [{"start": 6, "end": 19, "label": "private_phone"}]}
-{"text": "Bearer tokenはBearer zujqoVgD596iCicB2EjqYaNDCQiiJxEUです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer zujqoVgD596iCicB2EjqYaNDCQiiJxEUです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "以下のURLを開いてください：https://example.invalid/verify/R20260708?token=jyWR546bZRK1", "spans": [{"start": 15, "end": 74, "label": "private_url"}]}
 {"text": "携帯番号：03-2713-5268", "spans": [{"start": 5, "end": 17, "label": "private_phone"}]}
 {"text": "注文詳細はhttps://privacy.example.invalid/download/R20260903です。", "spans": [{"start": 5, "end": 55, "label": "private_url"}]}
@@ -4263,7 +4263,7 @@
 {"text": "携帯番号：070-8669-2092", "spans": [{"start": 5, "end": 18, "label": "private_phone"}]}
 {"text": "パスワード：pk_test_aCcxiGCNaaYUJGBxDVBnuTGm", "spans": [{"start": 6, "end": 38, "label": "secret"}]}
 {"text": "https://example.test/accounts/R20260107?token=TgnYBPzEUxpn を社内で共有しないでください。", "spans": [{"start": 0, "end": 58, "label": "private_url"}]}
-{"text": "Bearer tokenはBearer vPlvSCWgdOAn0du2r1Y8Y0iLwixdUEK9です。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer vPlvSCWgdOAn0du2r1Y8Y0iLwixdUEK9です。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "https://example.invalid/download/test-5262?token=i3EjUMt6UYuT を社内で共有しないでください。", "spans": [{"start": 0, "end": 61, "label": "private_url"}]}
 {"text": "以下のURLを開いてください：https://example.test/tickets/R20260212", "spans": [{"start": 15, "end": 53, "label": "private_url"}]}
 {"text": "環境変数にPRIVATE_API_KEY=GHRh14ZbB6jbGkZ3.VwhIG6hqyBm7CAcww3OBo1km.TFsorAYOXVNkaZEzを保存しないでください。", "spans": [{"start": 21, "end": 79, "label": "secret"}]}
@@ -4333,7 +4333,7 @@
 {"text": "以下のURLを開いてください：https://privacy.example.invalid/accounts/user-3368", "spans": [{"start": 15, "end": 65, "label": "private_url"}]}
 {"text": "携帯番号：070-3222-0461", "spans": [{"start": 5, "end": 18, "label": "private_phone"}]}
 {"text": "yumi_kobayashi814@example.jp へ確認してください。", "spans": [{"start": 0, "end": 28, "label": "private_email"}]}
-{"text": "Bearer tokenはBearer zsP9oc9AfVMB8E10YxAme3H4NpfnsKq4です。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer zsP9oc9AfVMB8E10YxAme3H4NpfnsKq4です。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "https://privacy.example.invalid/verify/test-9721?token=dmtGujmw3DKy を社内で共有しないでください。", "spans": [{"start": 0, "end": 67, "label": "private_url"}]}
 {"text": "担当者の電話は080-4605-9924、メールは別途確認します。", "spans": [{"start": 7, "end": 20, "label": "private_phone"}]}
 {"text": "注文詳細はhttps://privacy.example.invalid/download/test-1414です。", "spans": [{"start": 5, "end": 55, "label": "private_url"}]}
@@ -4343,7 +4343,7 @@
 {"text": "本人確認URL：https://example.test/accounts/test-3066", "spans": [{"start": 8, "end": 47, "label": "private_url"}]}
 {"text": "yumi.suzuki094@example.invalid へ確認してください。", "spans": [{"start": 0, "end": 30, "label": "private_email"}]}
 {"text": "折り返し先：06-6109-9366", "spans": [{"start": 6, "end": 18, "label": "private_phone"}]}
-{"text": "Bearer tokenはBearer MgAQWME2OC8vHtzrfo6sCW0i9Xrys67jです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer MgAQWME2OC8vHtzrfo6sCW0i9Xrys67jです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "請求書の送付先：sample-tanaka188@example.jp", "spans": [{"start": 8, "end": 35, "label": "private_email"}]}
 {"text": "連絡先メールはyumi_yamada253@example.invalidです。", "spans": [{"start": 7, "end": 37, "label": "private_email"}]}
 {"text": "APIキー：sk-test-Mhl9NrPvRHZDeuTyF0Cdmj5u", "spans": [{"start": 6, "end": 38, "label": "secret"}]}
@@ -4391,7 +4391,7 @@
 {"text": "確認URL：https://privacy.example.invalid/tickets/user-7673?token=1HTjZN0txTPm", "spans": [{"start": 6, "end": 74, "label": "private_url"}]}
 {"text": "折り返し先：090-2581-5681", "spans": [{"start": 6, "end": 19, "label": "private_phone"}]}
 {"text": "APIキー：sk-test-wcHNjggZf2xhFK4NoSbrr94h", "spans": [{"start": 6, "end": 38, "label": "secret"}]}
-{"text": "Bearer tokenはBearer 16rbsSFdLhtZHzhlGxJpWjtUQHpN0WL6です。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer 16rbsSFdLhtZHzhlGxJpWjtUQHpN0WL6です。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "本人確認URL：https://example.invalid/tickets/R20260623?token=vKlCaE4598ew", "spans": [{"start": 8, "end": 68, "label": "private_url"}]}
 {"text": "携帯番号：090-2814-4047", "spans": [{"start": 5, "end": 18, "label": "private_phone"}]}
 {"text": "sample-sato436@example.test へ確認してください。", "spans": [{"start": 0, "end": 27, "label": "private_email"}]}
@@ -4588,7 +4588,7 @@
 {"text": "連絡先は050-5757-7477です。", "spans": [{"start": 4, "end": 17, "label": "private_phone"}]}
 {"text": "APIキー：pk_test_PWNqCFVvsDDpRpyZJZCcItV9", "spans": [{"start": 6, "end": 38, "label": "secret"}]}
 {"text": "Bearer tokenはcH3C0mAWMApZpSEK.V9BidjR1ylZK4lkSaPE5zOIC.kFmARLkXIghXrpt7です。", "spans": [{"start": 13, "end": 71, "label": "secret"}]}
-{"text": "Bearer tokenはBearer EiWt5Bxacpi5w1IZooUcr73eGlJcPu4Vです。", "spans": [{"start": 20, "end": 52, "label": "secret"}]}
+{"text": "Bearer tokenはBearer EiWt5Bxacpi5w1IZooUcr73eGlJcPu4Vです。", "spans": [{"start": 13, "end": 52, "label": "secret"}]}
 {"text": "Bearer tokenはRukyHgjiCZNWSLMW.RbBpXK9w5y9Ve6psWHqu1HjS.uoBsqUsorc5CG2QQです。", "spans": [{"start": 13, "end": 71, "label": "secret"}]}
 {"text": "以下のURLを開いてください：https://privacy.example.invalid/download/test-7591", "spans": [{"start": 15, "end": 65, "label": "private_url"}]}
 {"text": "連絡先は090-5763-6160です。", "spans": [{"start": 4, "end": 17, "label": "private_phone"}]}

@@ -14,7 +14,8 @@ upstream source data and converted upstream-derived JSONL are not tracked.
   rooms are fabricated.
 - `scripts/gen_synthetic_date_id_jp.py`: synthetic dates and internal IDs.
 - `scripts/gen_synthetic_structured_pii_jp.py`: synthetic email, phone, URL, and
-  secret examples.
+  secret examples. A Bearer credential includes the scheme and space in the
+  annotated value, even when the surrounding text also mentions the scheme.
 - `scripts/gen_synthetic_boundary_jp.py`: boundary regression cases.
 - `scripts/pii_values.py`: shared library of fictional PII value generators
   (name pools, all Japanese phone formats, Japan-specific identifiers).
@@ -27,7 +28,10 @@ upstream source data and converted upstream-derived JSONL are not tracked.
 - `scripts/gen_synthetic_docs_jp.py`: long multi-PII business documents
   (emails with signatures, application forms, support logs, delivery notes,
   minutes, incident reports). Uses the generated address JSONL as an address
-  pool via `--address-file`.
+  pool via `--address-file`. Each occurrence of a name in a support log gets
+  its own span. Rosters include surname-only lists with roles outside the spans.
+- `scripts/gen_synthetic_log_pii_jp.py`: structured fields and log records.
+  Service account identifiers in logs and incident reports use `account_number`.
 - `scripts/gen_synthetic_negative_jp.py`: O-only negative rows (business text
   with PII-lookalike numbers) to suppress over-detection.
 - `scripts/validate_jsonl.py`: validator for span JSONL (offsets, labels,

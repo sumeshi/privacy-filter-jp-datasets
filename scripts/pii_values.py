@@ -567,6 +567,13 @@ def random_date_jp(rng: random.Random, year_key: str = "any") -> str:
 # Generic ID generator (ported from gen_synthetic_date_id_jp.py)
 # ---------------------------------------------------------------------------
 
+def random_service_account(rng: random.Random) -> str:
+    prefix = rng.choice(["svc", "sa", "bot", "robot"])
+    job = rng.choice(["sync", "report", "audit", "build", "backup", "worker", "billing"])
+    sep = rng.choice(["-", "_", "."])
+    return sep.join([prefix, job, f"{rng.randrange(10000):04d}"])
+
+
 def random_generic_id(rng: random.Random, kind: str | None = None) -> str:
     """Generate a fictional internal identifier (customer/member/contract etc.)."""
     if kind is None or kind == "any":

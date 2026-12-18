@@ -118,11 +118,8 @@ def make_example(rng: random.Random, label: str) -> dict:
         text, start, end = apply_template(rng, URL_TEMPLATES, value)
     elif label == "secret":
         value = random_secret(rng)
+        # The complete credential includes the authorization scheme.
         text, start, end = apply_template(rng, SECRET_TEMPLATES, value)
-        if value.startswith("Bearer ") and text.startswith("Bearer tokenは"):
-            start += len("Bearer ")
-            value = value[len("Bearer "):]
-            end = start + len(value)
     else:
         raise ValueError(label)
     return {"text": text, "spans": [{"start": start, "end": end, "label": label}]}

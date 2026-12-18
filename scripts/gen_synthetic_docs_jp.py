@@ -302,13 +302,18 @@ def _doc_support_log(rng: random.Random, pool: list[str], zk: bool) -> dict:
     segs += [(rng.choice(["受付日：", "対応日時：", "問い合わせ日：", "受付日:", "1. "]), None),
              (date_val, "private_date"), ("\n", None)]
 
-    cust_name = pv.random_person(rng, style="kanji")
-    segs += [(rng.choice(["顧客名：", "お客様名：", "ご担当者名："]), None),
+    cust_name = pv.random_person(rng, style=rng.choice(["kanji", "surname"]))
+    segs += [(rng.choice(["顧客名：", "お客様名：", "ご担当者名：", "お客様: "]), None),
              (cust_name, "private_person"), ("様\n", None)]
 
     phone_val = pv.random_phone_jp(rng, fmt="zenkaku" if zk else None)
     segs += [(rng.choice(["折返し先：", "連絡先電話番号：", "ご連絡先：", "コールバック先："]), None),
-             (phone_val, "private_phone"), ("\n", None)]
+             (phone_val, "private_phone")]
+    if rng.random() < 0.5:
+        left, right = rng.choice([("（", "）"), (" (", ")")])
+        segs += [(left, None), (cust_name, "private_person"),
+                 (rng.choice(["様直通", "様携帯", "さんの内線"]) + right, None)]
+    segs.append(("\n", None))
 
     segs.append((rng.choice([
         "対応メモ：返品対応希望。商品の状態を確認中。\n",
@@ -318,7 +323,7 @@ def _doc_support_log(rng: random.Random, pool: list[str], zk: bool) -> dict:
         "対応メモ：商品の使い方についてのご質問。取扱説明書をご案内。\n",
     ]), None))
 
-    # second mention of customer name
+    # Subsequent mention of the same customer, annotated independently.
     segs += rng.choice([
         [(cust_name, "private_person"), ("様より再度お電話があった場合は担当者へ転送。\n", None)],
         [("折り返し連絡は", None), (cust_name, "private_person"), ("様ご希望により上記番号。\n", None)],
@@ -388,12 +393,20 @@ def _doc_minutes(rng: random.Random, pool: list[str], zk: bool) -> dict:
              (date_val, "private_date"), ("\n", None)]
 
     n_attendees = rng.randint(3, 5)
-    names = [pv.random_person(rng, style="kanji") for _ in range(n_attendees)]
-    segs.append(("出席者：", None))
+    if rng.random() < 0.5:
+        names = [s[0] for s in rng.sample(pv.SURNAMES, n_attendees)]
+    else:
+        names = [pv.random_person(rng, style="kanji") for _ in range(n_attendees)]
+    sep = rng.choice(["、", "、", "・", "，", ", "])
+    segs.append((rng.choice(["出席者：", "参加者: ", "同席者：", "出席者:"]), None))
     for i, name in enumerate(names):
         segs.append((name, "private_person"))
+        if i == 0 and rng.random() < 0.3:
+            segs.append(("（司会）", None))
         if i < len(names) - 1:
-            segs.append(("、", None))
+            segs.append((sep, None))
+    if rng.random() < 0.5:
+        segs.append((rng.choice(["（書記）", "（記録）", "（記）"]), None))
     segs.append(("\n", None))
 
     segs.append((rng.choice([
@@ -451,8 +464,12 @@ def _doc_incident_report(rng: random.Random, pool: list[str], zk: bool) -> dict:
     segs += [(rng.choice(["漏えいした認証情報：", "流出した認証情報：", "対象クレデンシャル："]), None),
              (secret_val, "secret"), ("\n", None)]
 
-    acct_val = pv.random_generic_id(rng)
-    segs += [(rng.choice(["対象アカウント：", "影響を受けたアカウント：", "侵害アカウント："]), None),
+    service = rng.random() < 0.5
+    acct_val = pv.random_service_account(rng) if service else pv.random_generic_id(rng)
+    keys = ["対象アカウント：", "影響を受けたアカウント：", "侵害アカウント：", "アカウントID: "]
+    if service:
+        keys.extend(["サービスアカウント：", "対象アカウント:"])
+    segs += [(rng.choice(keys), None),
              (acct_val, "account_number"), ("\n", None)]
 
     if rng.random() < 0.5:

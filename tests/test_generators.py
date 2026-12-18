@@ -1,5 +1,6 @@
 import collections
 import json
+import random
 from pathlib import Path
 import subprocess
 import sys
@@ -16,6 +17,39 @@ import gen_synthetic_structured_pii_jp as structured
 
 
 class GeneratorTests(unittest.TestCase):
+    def test_bearer_includes_scheme(self):
+        rows = structured.generate(1200, 2)
+        matches = 0
+        for row in rows:
+            # "Bearer tokenは" can be a field description before any value.
+            start = row["text"].rfind("Bearer ")
+            if start < 0 or row["text"].startswith("Bearer tokenは", start):
+                continue
+            matches += 1
+            self.assertEqual(row["spans"][0]["start"], start)
+        self.assertGreater(matches, 0)
+        tracked = SCRIPTS.parent / "generated/synthetic_structured_pii_jp.jsonl"
+        self.assertEqual(rows, [json.loads(line) for line in tracked.read_text(encoding="utf-8").splitlines()])
+
+    def test_repeated_names_rosters_and_accounts(self):
+        def values(row, label):
+            return [row["text"][s["start"]:s["end"]] for s in row["spans"] if s["label"] == label]
+
+        rng = random.Random(61)
+        surnames = {name for name, _, _ in docs.pv.SURNAMES}
+        repeated = rosters = services = 0
+        for _ in range(100):
+            names = values(docs._doc_support_log(rng, [], False), "private_person")
+            self.assertEqual(len(set(names)), 1)
+            repeated += len(names) == 3 and names[0] in surnames
+            names = values(docs._doc_minutes(rng, [], False), "private_person")
+            self.assertTrue(3 <= len(names) <= 5)
+            self.assertTrue(all(name.isalpha() for name in names))
+            rosters += all(name in surnames for name in names)
+            acct, = values(docs._doc_incident_report(rng, [], False), "account_number")
+            services += acct.startswith(("svc", "sa", "bot", "robot"))
+        self.assertGreater(min(repeated, rosters, services), 0)
+
     def test_unique_and_balanced(self):
         data = structured.generate(1200, 2)
         self.assertEqual(collections.Counter(r["spans"][0]["label"] for r in data),

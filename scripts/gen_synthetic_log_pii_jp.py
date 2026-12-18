@@ -43,6 +43,8 @@ PII_KEYS = [
     ("member_id", _id_value, "account_number"),
     ("user_id", _id_value, "account_number"),
     ("account_id", _id_value, "account_number"),
+    ("service_account", pv.random_service_account, "account_number"),
+    ("service_account_id", pv.random_service_account, "account_number"),
     ("order_id", _id_value, "account_number"),
     ("contract_no", _id_value, "account_number"),
     ("request_id", _id_value, "account_number"),
