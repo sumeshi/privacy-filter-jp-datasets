@@ -44,19 +44,19 @@ Each line of a UTF-8 JSONL file represents one document. Offsets count Unicode c
 
 ## Validation and generation
 
-Run these commands from the repository root with Python 3.11 or later and [uv](https://docs.astral.sh/uv/).
+Run [uv](https://docs.astral.sh/uv/) from the repository root. The validator checks span boundaries, labels and duplicate text across splits.
 
 ```sh
-uv run python scripts/validate_jsonl.py
-uv run python scripts/validate_jsonl.py samples/annotations.jsonl tests/fixtures/regression.jsonl
-uv run python -m unittest discover -s tests
+uv run scripts/validate_jsonl.py
+uv run scripts/validate_jsonl.py samples/annotations.jsonl tests/fixtures/regression.jsonl
+uv run -m unittest discover -s tests
 ```
 
 Generated files stay in `generated/`. The following commands rebuild the development and holdout sets in `generated/benchmark/v1/` and write 2,500 synthetic contact records to `generated/records.jsonl`.
 
 ```sh
-uv run python scripts/make_benchmark.py
-uv run python scripts/gen_synthetic_records_jp.py -n 2500 --seed 16 --out generated/records.jsonl
+uv run scripts/make_benchmark.py
+uv run scripts/gen_synthetic_records_jp.py -n 2500 --seed 16 --out generated/records.jsonl
 ```
 
 ## Sources and license

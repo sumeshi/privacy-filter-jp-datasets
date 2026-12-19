@@ -1,0 +1,9 @@
+[project]
+name = "privacy-filter-jp-datasets"
+version = "1.0.0"
+description = "Japanese privacy filtering datasets and generators"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.uv]
+package = false

@@ -44,19 +44,19 @@ UTF-8 の JSONL 形式で、1行に1文書を記録します。`start` と `end`
 
 ## 検証と生成
 
-Python 3.11 以上と [uv](https://docs.astral.sh/uv/) を使い、リポジトリのルートで実行します。
+リポジトリのルートで [uv](https://docs.astral.sh/uv/) を使って実行します。注釈の範囲とラベル、データ間の本文の重複を検証します。
 
 ```sh
-uv run python scripts/validate_jsonl.py
-uv run python scripts/validate_jsonl.py samples/annotations.jsonl tests/fixtures/regression.jsonl
-uv run python -m unittest discover -s tests
+uv run scripts/validate_jsonl.py
+uv run scripts/validate_jsonl.py samples/annotations.jsonl tests/fixtures/regression.jsonl
+uv run -m unittest discover -s tests
 ```
 
-生成物は `generated/` に保存され、同梱データには影響しません。次のコマンドで開発用と最終評価用のデータを `generated/benchmark/v1/` に再生成し、連絡記録の例を `generated/records.jsonl` に2,500件出力します。
+生成物は `generated/` に保存され、同梱データには影響しません。以下のコマンドは開発用・最終評価用データを再生成し、連絡記録の例を2,500件作成します。
 
 ```sh
-uv run python scripts/make_benchmark.py
-uv run python scripts/gen_synthetic_records_jp.py -n 2500 --seed 16 --out generated/records.jsonl
+uv run scripts/make_benchmark.py
+uv run scripts/gen_synthetic_records_jp.py -n 2500 --seed 16 --out generated/records.jsonl
 ```
 
 ## 出典とライセンス
