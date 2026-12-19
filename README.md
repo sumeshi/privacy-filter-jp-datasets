@@ -11,9 +11,9 @@ Japanese training data, evaluation sets and synthetic data generators for [Priva
 | [train/](train/) | 9,818 | Training examples covering basic cases (18), names and addresses (3,000), dates and IDs (2,000), and structured fields (4,800) |
 | [v1/development.jsonl](benchmark/v1/development.jsonl) | 52 | Development set with 96 annotated spans, including names next to honorifics and addresses with building names |
 | [v1/formats.jsonl](benchmark/v1/formats.jsonl) | 64 | Formatting variations, including phone number formats and documents with nothing to mask |
-| [v1/holdout.jsonl](benchmark/v1/holdout.jsonl) | 54 | Final evaluation with 98 annotated spans across 45 documents and 9 documents with no spans |
+| [v1/holdout.jsonl](benchmark/v1/holdout.jsonl) | 54 | Model comparison with 98 annotated spans across 45 documents and 9 documents with no spans |
 
-The three files in [benchmark/v1/](benchmark/v1/) form the first versioned evaluation set. They contain hand-written, fictional examples. Use the development and formatting sets for error analysis. Report aggregate results on the holdout set once the model and settings are fixed.
+[The v1 benchmark](benchmark/v1/) contains fictional examples. We have used the public `holdout` split to compare several model versions. None of its 54 documents matches the text of any of the 9,818 bundled training documents. One shares a template with the training set after replacing spans with labels and normalizing numbers, character width, whitespace and case.
 
 [`sample.txt`](samples/sample.txt) is the handover document included with the app. [`annotations.jsonl`](samples/annotations.jsonl) contains 16 labeled examples. The samples and [38 regression cases](tests/fixtures/regression.jsonl) are separate from the published splits.
 
@@ -58,6 +58,16 @@ Generated files stay in `generated/`. The following commands rebuild the develop
 uv run scripts/make_benchmark.py
 uv run scripts/gen_synthetic_records_jp.py -n 2500 --seed 16 --out generated/records.jsonl
 ```
+
+## External evaluation
+
+The following command uses curl to fetch three splits from [NagaYu’s Sumi corpus](https://huggingface.co/datasets/NagaYu/sumi-ja-pii-corpus/tree/c7cc4536f00d78d00504c33ea14cc74931764014) (CC BY-SA 4.0). They cover business documents (`test`, 2,000), synthetic personal information inserted into existing prose (`ood`, 520) and documents with no annotated personal information (`negatives`, 2,000).
+
+```sh
+uv run --group parquet scripts/convert_sumi.py
+```
+
+The converter writes JSONL to `generated/sumi/`. It preserves the text, span boundaries and source attribution and [maps ten labels to six](scripts/convert_sumi.py). Postal codes and addresses are separate address spans. Account, card, membership and My Number identifiers share one label. Only dates of birth are labeled as dates. These files stay out of the training split.
 
 ## Sources and license
 

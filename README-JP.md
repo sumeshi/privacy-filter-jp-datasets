@@ -11,9 +11,9 @@
 | [train/](train/) | 9,818 | 学習用。基本例18件、氏名・住所3,000件、日付・識別番号2,000件、構造化データ4,800件 |
 | [v1/development.jsonl](benchmark/v1/development.jsonl) | 52 | 開発用。敬称付きの氏名や建物名を含む住所など、96か所に注釈 |
 | [v1/formats.jsonl](benchmark/v1/formats.jsonl) | 64 | 表記ゆれの確認用。電話番号などの書式が異なる例と、マスク対象のない文書を収録 |
-| [v1/holdout.jsonl](benchmark/v1/holdout.jsonl) | 54 | 最終評価用。マスク対象を含む45件（98か所）と含まない9件 |
+| [v1/holdout.jsonl](benchmark/v1/holdout.jsonl) | 54 | モデル比較用。マスク対象を含む45件（98か所）と含まない9件 |
 
-[benchmark/v1/](benchmark/v1/) の3ファイルが評価セットの第1版です。評価用の文書は架空の事例をもとに人手で作成しました。誤りの分析には開発用と表記ゆれ確認用のデータを使い、最終評価ではモデルと設定を確定してから集計します。
+[benchmark/v1/](benchmark/v1/) は架空の事例をもとに作成した評価セットです。`holdout` は複数のモデルの比較に使ってきた公開データです。収録した学習用9,818件と本文が一致する文書はありません。注釈部分をラベルで置き換え、数字、全角・半角、空白、英字の大小を揃えると、54件中1件が学習用と同じ文型になります。
 
 [`sample.txt`](samples/sample.txt) はアプリに同梱する業務引継書です。[`annotations.jsonl`](samples/annotations.jsonl) には16件の注釈例があります。サンプルと[回帰テスト用の38件](tests/fixtures/regression.jsonl) は、学習用や評価用のファイル一覧から除外しています。
 
@@ -52,12 +52,22 @@ uv run scripts/validate_jsonl.py samples/annotations.jsonl tests/fixtures/regres
 uv run -m unittest discover -s tests
 ```
 
-生成物は `generated/` に保存され、同梱データには影響しません。以下のコマンドは開発用・最終評価用データを再生成し、連絡記録の例を2,500件作成します。
+生成物は `generated/` に保存されます。以下のコマンドは開発用・モデル比較用データを再生成し、連絡記録の例を2,500件作成します。
 
 ```sh
 uv run scripts/make_benchmark.py
 uv run scripts/gen_synthetic_records_jp.py -n 2500 --seed 16 --out generated/records.jsonl
 ```
+
+## 外部評価用データ
+
+[NagaYu の Sumi](https://huggingface.co/datasets/NagaYu/sumi-ja-pii-corpus/tree/c7cc4536f00d78d00504c33ea14cc74931764014)（CC BY-SA 4.0）から業務文書 `test` 2,000件、既存の文章に架空の個人情報を挿入した `ood` 520件、マスク対象のない `negatives` 2,000件を取得します。curl を使用します。
+
+```sh
+uv run --group parquet scripts/convert_sumi.py
+```
+
+変換先は `generated/sumi/` です。本文、注釈の範囲、出典を保持し、[10種類のラベルを6種類に対応付けます](scripts/convert_sumi.py)。郵便番号と住所はそれぞれ住所として扱い、口座番号、カード番号、会員番号、マイナンバーは識別番号にまとめます。日付の対象は生年月日です。学習用データには含めません。
 
 ## 出典とライセンス
 

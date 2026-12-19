@@ -10,6 +10,7 @@ import unittest
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 import validate_jsonl as validator
+import convert_sumi as sumi
 import gen_synthetic_docs_jp as docs
 import gen_synthetic_log_pii_jp as logs
 import gen_synthetic_negative_jp as negatives
@@ -19,6 +20,20 @@ import gen_synthetic_structured_pii_jp as structured
 
 
 class GeneratorTests(unittest.TestCase):
+    def test_sumi_keeps_offsets_and_source(self):
+        row = {"doc_id": "example", "text": "📮12 東", "source_ref": "fixture",
+               "spans": json.dumps([dict(start=1, end=3, label="POSTAL_CODE", text="12"),
+                                    dict(start=4, end=5, label="ADDRESS", text="東")])}
+        self.assertEqual(sumi.convert(row), {**row, "spans": [
+            {"start": 1, "end": 3, "label": "private_address"},
+            {"start": 4, "end": 5, "label": "private_address"}]})
+        self.assertEqual(sumi.convert(dict(row, spans="[]"))["spans"], [])
+        with self.assertRaisesRegex(ValueError, "offset"):
+            sumi.convert(dict(row, text="12 東"))
+        with self.assertRaises(KeyError):
+            sumi.convert(dict(row, spans=row["spans"].replace("ADDRESS", "OTHER")))
+        self.assertLessEqual(set(sumi.LABELS.values()), validator.load_labels(validator.DEFAULT_LABELS))
+
     def test_published_splits(self):
         root = SCRIPTS.parent
         manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
