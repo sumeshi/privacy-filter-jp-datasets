@@ -9,6 +9,7 @@ import unittest
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
+import validate_jsonl as validator
 import gen_synthetic_docs_jp as docs
 import gen_synthetic_log_pii_jp as logs
 import gen_synthetic_negative_jp as negatives
@@ -18,6 +19,13 @@ import gen_synthetic_structured_pii_jp as structured
 
 
 class GeneratorTests(unittest.TestCase):
+    def test_standalone_labels(self):
+        self.assertEqual(validator.DEFAULT_LABELS, SCRIPTS.parent / "labels.json")
+        self.assertEqual(validator.load_labels(validator.DEFAULT_LABELS), {
+            "private_person", "private_address", "private_phone", "private_email",
+            "private_date", "account_number", "private_url", "secret",
+        })
+
     def test_contact_records(self):
         rows = records.generate(2500, 16)
         self.assertEqual(rows, records.generate(2500, 16))

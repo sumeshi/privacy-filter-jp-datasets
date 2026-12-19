@@ -19,10 +19,7 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_LABELS = ROOT.parent.parent / "label_space" / "jp-basic.json"
-# The standalone checkout may also be next to the engine.
-if not DEFAULT_LABELS.exists():
-    DEFAULT_LABELS = ROOT.parent / "privacy-filter-jp.cpp" / "label_space" / "jp-basic.json"
+DEFAULT_LABELS = ROOT / "labels.json"
 
 
 def load_labels(path: str) -> set[str]:

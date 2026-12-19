@@ -20,7 +20,7 @@ import collections
 import json
 from pathlib import Path
 
-DEFAULT_OUTDIR = Path(__file__).resolve().parents[3] / "datasets" / "benchmark"
+DEFAULT_OUTDIR = Path(__file__).resolve().parents[1] / "generated" / "benchmark"
 
 PER = "private_person"
 ADR = "private_address"
