@@ -10,12 +10,12 @@ Japanese training data, evaluation sets and synthetic data generators for [Priva
 | --- | ---: | --- |
 | [generated/](generated/) | 9,800 | Training examples for name and address boundaries (3,000), dates and IDs (2,000), and structured fields (4,800) |
 | [train.jsonl](benchmark/train.jsonl) | 18 | Additional training examples |
-| [development.jsonl](benchmark/development.jsonl) | 52 | Development set with 96 annotated spans, including names next to honorifics and addresses with building names |
-| [formats.jsonl](benchmark/formats.jsonl) | 64 | Formatting variations, including phone number formats and documents with nothing to mask |
-| [holdout.jsonl](benchmark/holdout.jsonl) | 54 | Final evaluation with 98 annotated spans across 45 documents and 9 documents with no spans |
+| [v1/development.jsonl](benchmark/v1/development.jsonl) | 52 | Development set with 96 annotated spans, including names next to honorifics and addresses with building names |
+| [v1/formats.jsonl](benchmark/v1/formats.jsonl) | 64 | Formatting variations, including phone number formats and documents with nothing to mask |
+| [v1/holdout.jsonl](benchmark/v1/holdout.jsonl) | 54 | Final evaluation with 98 annotated spans across 45 documents and 9 documents with no spans |
 | [regression.jsonl](benchmark/regression.jsonl) | 38 | Regression tests with some templates shared with the training data |
 
-The evaluation documents are hand-written, fictional examples. Use the development and formatting sets for error analysis. Report aggregate results on the holdout set once the model and settings are fixed.
+The three files in [benchmark/v1/](benchmark/v1/) form the first versioned evaluation set. They contain hand-written, fictional examples. Use the development and formatting sets for error analysis. Report aggregate results on the holdout set once the model and settings are fixed.
 
 [`sample.txt`](samples/sample.txt) is the handover document included with the app. [`jp_sample.jsonl`](samples/jp_sample.jsonl) contains 16 annotated examples from the training and regression sets.
 
@@ -34,12 +34,12 @@ Each line of a UTF-8 JSONL file represents one document. Offsets count Unicode c
 Run these commands from the repository root with Python 3.11 or later and [uv](https://docs.astral.sh/uv/).
 
 ```sh
-uv run python scripts/validate_jsonl.py benchmark/*.jsonl samples/*.jsonl
-uv run python scripts/validate_jsonl.py --strict-duplicates generated/synthetic_*.jsonl --against benchmark/*.jsonl
+uv run python scripts/validate_jsonl.py benchmark/*.jsonl benchmark/v1/*.jsonl samples/*.jsonl
+uv run python scripts/validate_jsonl.py --strict-duplicates generated/synthetic_*.jsonl --against benchmark/*.jsonl benchmark/v1/*.jsonl
 uv run python -m unittest discover -s tests
 ```
 
-The following commands rebuild the development and holdout sets in `generated/benchmark/` and write 2,500 synthetic contact records to `generated/records.jsonl`.
+The following commands rebuild the development and holdout sets in `generated/benchmark/v1/` and write 2,500 synthetic contact records to `generated/records.jsonl`.
 
 ```sh
 uv run python scripts/make_benchmark.py

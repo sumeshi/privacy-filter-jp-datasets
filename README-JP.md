@@ -10,12 +10,12 @@
 | --- | ---: | --- |
 | [generated/](generated/) | 9,800 | 氏名・住所の範囲（3,000件）、日付・識別番号（2,000件）、構造化データ（4,800件）の学習 |
 | [train.jsonl](benchmark/train.jsonl) | 18 | 追加の学習例 |
-| [development.jsonl](benchmark/development.jsonl) | 52 | 開発用。敬称付きの氏名や建物名を含む住所など、96か所に注釈 |
-| [formats.jsonl](benchmark/formats.jsonl) | 64 | 表記ゆれの確認用。電話番号などの書式が異なる例と、マスク対象のない文書を収録 |
-| [holdout.jsonl](benchmark/holdout.jsonl) | 54 | 最終評価用。マスク対象を含む45件（98か所）と含まない9件 |
+| [v1/development.jsonl](benchmark/v1/development.jsonl) | 52 | 開発用。敬称付きの氏名や建物名を含む住所など、96か所に注釈 |
+| [v1/formats.jsonl](benchmark/v1/formats.jsonl) | 64 | 表記ゆれの確認用。電話番号などの書式が異なる例と、マスク対象のない文書を収録 |
+| [v1/holdout.jsonl](benchmark/v1/holdout.jsonl) | 54 | 最終評価用。マスク対象を含む45件（98か所）と含まない9件 |
 | [regression.jsonl](benchmark/regression.jsonl) | 38 | 回帰テスト用。学習データと一部の文型が重複 |
 
-評価用の文書は、架空の事例をもとに人手で作成しました。誤りの分析には開発用と表記ゆれ確認用のデータを使い、最終評価ではモデルと設定を確定してから集計します。
+[benchmark/v1/](benchmark/v1/) の3ファイルが評価セットの第1版です。評価用の文書は架空の事例をもとに人手で作成しました。誤りの分析には開発用と表記ゆれ確認用のデータを使い、最終評価ではモデルと設定を確定してから集計します。
 
 [`sample.txt`](samples/sample.txt) はアプリに同梱する業務引継書です。[`jp_sample.jsonl`](samples/jp_sample.jsonl) には学習用と回帰テスト用のデータから抜粋した16件の注釈例を収録しています。
 
@@ -34,12 +34,12 @@ UTF-8 の JSONL 形式で、1行に1文書を記録します。`start` と `end`
 Python 3.11 以上と [uv](https://docs.astral.sh/uv/) を使い、リポジトリのルートで実行します。
 
 ```sh
-uv run python scripts/validate_jsonl.py benchmark/*.jsonl samples/*.jsonl
-uv run python scripts/validate_jsonl.py --strict-duplicates generated/synthetic_*.jsonl --against benchmark/*.jsonl
+uv run python scripts/validate_jsonl.py benchmark/*.jsonl benchmark/v1/*.jsonl samples/*.jsonl
+uv run python scripts/validate_jsonl.py --strict-duplicates generated/synthetic_*.jsonl --against benchmark/*.jsonl benchmark/v1/*.jsonl
 uv run python -m unittest discover -s tests
 ```
 
-次のコマンドで開発用と最終評価用のデータを `generated/benchmark/` に再生成し、連絡記録の例を `generated/records.jsonl` に2,500件出力します。
+次のコマンドで開発用と最終評価用のデータを `generated/benchmark/v1/` に再生成し、連絡記録の例を `generated/records.jsonl` に2,500件出力します。
 
 ```sh
 uv run python scripts/make_benchmark.py

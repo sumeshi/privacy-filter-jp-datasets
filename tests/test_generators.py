@@ -24,7 +24,7 @@ class GeneratorTests(unittest.TestCase):
             subprocess.run([sys.executable, SCRIPTS / "make_benchmark.py", "--outdir", out],
                            check=True, stdout=subprocess.DEVNULL)
             for split in ("development.jsonl", "holdout.jsonl"):
-                expected = SCRIPTS.parent / "benchmark" / split
+                expected = SCRIPTS.parent / "benchmark" / "v1" / split
                 self.assertTrue(expected.read_text(encoding="utf-8") ==
                                 (Path(out) / split).read_text(encoding="utf-8"), split)
 
