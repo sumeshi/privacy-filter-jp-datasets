@@ -19,6 +19,15 @@ import gen_synthetic_structured_pii_jp as structured
 
 
 class GeneratorTests(unittest.TestCase):
+    def test_committed_v2_splits(self):
+        with tempfile.TemporaryDirectory() as out:
+            subprocess.run([sys.executable, SCRIPTS / "make_benchmark_v2.py", "--outdir", out],
+                           check=True, stdout=subprocess.DEVNULL)
+            for split in ("eval2.jsonl", "challenge2.jsonl"):
+                expected = SCRIPTS.parent / "benchmark" / split
+                self.assertTrue(expected.read_text(encoding="utf-8") ==
+                                (Path(out) / split).read_text(encoding="utf-8"), split)
+
     def test_standalone_labels(self):
         self.assertEqual(validator.DEFAULT_LABELS, SCRIPTS.parent / "labels.json")
         self.assertEqual(validator.load_labels(validator.DEFAULT_LABELS), {
