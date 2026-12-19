@@ -1,0 +1,20 @@
+{
+  "language": "ja",
+  "license": "MIT",
+  "format": "jsonl",
+  "encoding": "utf-8",
+  "labels": "labels.json",
+  "offsets": {"unit": "unicode_code_point", "base": 0, "end": "exclusive"},
+  "benchmark_version": "v1",
+  "splits": {
+    "train": [
+      "train/examples.jsonl",
+      "train/boundaries.jsonl",
+      "train/dates_and_ids.jsonl",
+      "train/structured_fields.jsonl"
+    ],
+    "development": "benchmark/v1/development.jsonl",
+    "formats": "benchmark/v1/formats.jsonl",
+    "holdout": "benchmark/v1/holdout.jsonl"
+  }
+}

@@ -217,14 +217,8 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Local training data artifacts. Keep the redistributable pure-synthetic JSONL
-# files tracked, but do not track external-source-derived conversions, local
-# evaluation output, or ad-hoc generated variants.
-/generated/*
-!/generated/
-!/generated/synthetic_date_id_jp.jsonl
-!/generated/synthetic_structured_pii_jp.jsonl
-!/generated/synthetic_boundary_jp.jsonl
+# Generated and external data stay out of the published splits.
+/generated/
 /raw/
 /runs/
 /outputs/

@@ -19,6 +19,21 @@ import gen_synthetic_structured_pii_jp as structured
 
 
 class GeneratorTests(unittest.TestCase):
+    def test_published_splits(self):
+        root = SCRIPTS.parent
+        manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(root / manifest["labels"], validator.DEFAULT_LABELS)
+        splits = manifest["splits"]
+        train = {root / name for name in splits["train"]}
+        self.assertEqual(train, set((root / "train").glob("*.jsonl")))
+        self.assertEqual(sum(len(path.read_bytes().splitlines()) for path in train), 9818)
+        for key, size in (("development", 52), ("formats", 64), ("holdout", 54)):
+            path = root / splits[key]
+            self.assertEqual(path.parent, root / "benchmark" / manifest["benchmark_version"])
+            self.assertEqual(len(path.read_bytes().splitlines()), size)
+        subprocess.run([sys.executable, SCRIPTS / "validate_jsonl.py", "--quiet"],
+                       cwd=SCRIPTS, check=True, stdout=subprocess.DEVNULL)
+
     def test_committed_benchmarks(self):
         with tempfile.TemporaryDirectory() as out:
             subprocess.run([sys.executable, SCRIPTS / "make_benchmark.py", "--outdir", out],
@@ -63,7 +78,7 @@ class GeneratorTests(unittest.TestCase):
             matches += 1
             self.assertEqual(row["spans"][0]["start"], start)
         self.assertGreater(matches, 0)
-        tracked = SCRIPTS.parent / "generated/synthetic_structured_pii_jp.jsonl"
+        tracked = SCRIPTS.parent / "train/structured_fields.jsonl"
         self.assertEqual(rows, [json.loads(line) for line in tracked.read_text(encoding="utf-8").splitlines()])
 
     def test_repeated_names_rosters_and_accounts(self):

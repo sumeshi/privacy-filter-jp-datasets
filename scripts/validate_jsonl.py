@@ -5,9 +5,8 @@ Checks each row against this project's format: {"text": str, "spans":
 [{"start": int, "end": int, "label": str}]} with Unicode character offsets
 (start inclusive, end exclusive). Errors set the exit code to 1.
 
-Usage:
-  python3 validate_jsonl.py FILE [FILE...] [--labels PATH]
-                            [--against FILE ...] [--quiet]
+With no files, check every split in manifest.json and reject duplicate
+documents within or across splits.
 
 --against reports an error for any row whose normalized text also appears in
 one of the given files (train/benchmark leakage check).
@@ -47,13 +46,13 @@ def validate_row(row, allowed: set[str], errors: list[str], lineno: int) -> int:
             errors.append(f"{where}: span is not an object")
             continue
         start, end, label = span.get("start"), span.get("end"), span.get("label")
-        if not isinstance(start, int) or not isinstance(end, int):
+        if type(start) is not int or type(end) is not int:
             errors.append(f"{where}: start/end must be int")
             continue
         if not (0 <= start < end <= len(text)):
             errors.append(f"{where}: bad offsets [{start},{end}) for text length {len(text)}")
             continue
-        if label not in allowed:
+        if not isinstance(label, str) or label not in allowed:
             errors.append(f"{where}: unknown label {label!r}")
         if not text[start:end].strip():
             errors.append(f"{where}: span text is whitespace-only")
@@ -66,13 +65,18 @@ def validate_row(row, allowed: set[str], errors: list[str], lineno: int) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("files", nargs="+")
+    ap.add_argument("files", nargs="*", help="JSONL files (default: all published splits)")
     ap.add_argument("--labels", default=str(DEFAULT_LABELS))
     ap.add_argument("--against", nargs="*", default=[])
     ap.add_argument("--strict-duplicates", action="store_true",
                     help="fail on repeated text, including repeats across files")
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args()
+    if not args.files:
+        manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
+        for group in manifest["splits"].values():
+            args.files.extend(ROOT / path for path in ([group] if isinstance(group, str) else group))
+        args.strict_duplicates = True
 
     allowed = load_labels(args.labels)
     against_texts: dict[str, str] = {}
@@ -107,13 +111,16 @@ def main() -> int:
                     if key in seen:
                         errors.append(f"line {lineno}: duplicate text")
                     seen.add(key)
-                for span in row.get("spans") or []:
-                    if isinstance(span, dict) and span.get("label"):
-                        label_hist[span["label"]] += 1
+                if isinstance(row.get("spans"), list):
+                    for span in row["spans"]:
+                        if isinstance(span, dict) and isinstance(span.get("label"), str):
+                            label_hist[span["label"]] += 1
                 hit = against_texts.get(row["text"].strip())
                 if hit:
                     errors.append(f"line {lineno}: text also present in {hit} (leak)")
 
+        if not n_rows:
+            errors.append("no records")
         dups = sum(c - 1 for c in texts.values() if c > 1)
         status = "FAIL" if errors else "ok"
         print(f"{path}: {status} rows={n_rows} spans={n_spans} dup_texts={dups}")
