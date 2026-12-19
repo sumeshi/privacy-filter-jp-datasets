@@ -12,6 +12,7 @@ Japanese training data, evaluation sets and synthetic data generators for [Priva
 | [v1/development.jsonl](benchmark/v1/development.jsonl) | 52 | Development set with 96 annotated spans, including names next to honorifics and addresses with building names |
 | [v1/formats.jsonl](benchmark/v1/formats.jsonl) | 64 | Formatting variations, including phone number formats and documents with nothing to mask |
 | [v1/holdout.jsonl](benchmark/v1/holdout.jsonl) | 54 | Model comparison with 98 annotated spans across 45 documents and 9 documents with no spans |
+| [validation/context-v1.jsonl](validation/context-v1.jsonl) | 64 | Context validation with 42 annotated spans across 32 documents and 32 documents with no spans |
 
 [The v1 benchmark](benchmark/v1/) contains fictional examples. We have used the public `holdout` split to compare several model versions. None of its 54 documents matches the text of any of the 9,818 bundled training documents. One shares a template with the training set after replacing spans with labels and normalizing numbers, character width, whitespace and case.
 
@@ -19,7 +20,7 @@ Japanese training data, evaluation sets and synthetic data generators for [Priva
 
 ## Python usage
 
-The `splits` field in [manifest.json](manifest.json) lists paths relative to the repository root. `train` lists four files. `development`, `formats` and `holdout` each point to one file. This example reads a development document and extracts the labeled text using the Python standard library.
+The `splits` field in [manifest.json](manifest.json) lists paths relative to the repository root. `train` lists four files. Each other split points to one file. This example reads a development document and extracts the labeled text using the Python standard library.
 
 ```python
 import json
@@ -58,6 +59,16 @@ Generated files stay in `generated/`. The following commands rebuild the develop
 uv run scripts/make_benchmark.py
 uv run scripts/gen_synthetic_records_jp.py -n 2500 --seed 16 --out generated/records.jsonl
 ```
+
+### Context pairs
+
+Each pair uses the same date, surname or number in a personal and a public context. For example, an individual's appointment date is sensitive and a facility's closing date is public. This command writes 1,200 training pairs to `generated/context.jsonl`.
+
+```sh
+uv run scripts/gen_synthetic_records_jp.py --context -n 2400 --seed 17
+```
+
+The 64 documents in `context` were written separately for validation. Both the training pairs and validation examples are independent of Sumi's documents and annotations.
 
 ## External evaluation
 

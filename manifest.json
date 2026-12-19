@@ -15,6 +15,7 @@
     ],
     "development": "benchmark/v1/development.jsonl",
     "formats": "benchmark/v1/formats.jsonl",
-    "holdout": "benchmark/v1/holdout.jsonl"
+    "holdout": "benchmark/v1/holdout.jsonl",
+    "context": "validation/context-v1.jsonl"
   }
 }

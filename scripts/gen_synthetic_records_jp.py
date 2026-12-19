@@ -69,6 +69,72 @@ def negative(rng):
     return {"text": text, "spans": []}
 
 
+# Paired examples for the optional context experiment. A value occurs once in
+# a public context and once in a personal context. Do not infer labels from its shape.
+CONTEXTS = {
+    "private_date": (
+        ["定期便の運賃改定は{}からです。", "一般向けの仕様書を{}に公開しました。",
+         "資料の最終更新：{}", "地域の防災訓練は{}に行われます。",
+         "【告知】{}は全館休業となります。", "新しい時刻表は{}から有効です。",
+         "{}に新しい橋が開通しました。", "販売終了：{}\n在庫限りとなります。"],
+        ["本人の再診予約は{}です。", "ご契約者が住所を変更したのは{}です。",
+         "私が申込書を出したのは{}です。", "希望する面接日は{}です。",
+         "ご本人への回答期限：{}", "{}に保護者の同意を得ました。",
+         "この方は{}に入院しました。", "個人面談の希望欄に「{}」と記入済み。"]),
+    "account_number": (
+        ["取扱部品の型式は{}です。", "倉庫の棚札には{}と表示しています。",
+         "カタログ管理用の品番：{}", "製品の外装にロット{}と印字されています。",
+         "検品の際は部材コード「{}」を参照してください。"],
+        ["患者の受付番号は{}です。", "契約者の登録IDは{}のままです。",
+         "お客様のカードに記載の会員番号：{}", "本人確認に使った顧客コードは{}です。",
+         "お問い合わせの受付番号「{}」で照会します。"]),
+    "private_person": (
+        ["{}商会のカタログを取り寄せました。", "工場見学の会場は{}食品株式会社です。",
+         "{}文具店で封筒を購入しました。", "出荷元：株式会社{}製作所",
+         "株式会社{}印刷から納品がありました。", "次の停車駅は{}台です。"],
+        ["この件は{}さんに引き継ぎました。", "ご注文者は{}様です。",
+         "{}氏に聞き取りを行いました。", "講師の{}先生に連絡済みです。",
+         "面談相手：{}さん", "営業担当の{}と申します。"]),
+}
+
+
+def _context_date(rng):
+    year, month, day = rng.randint(2020, 2029), rng.randint(1, 12), rng.randint(1, 28)
+    return rng.choice([f"{year}年{month}月{day}日", f"{year}/{month:02d}/{day:02d}",
+                       f"{year}-{month:02d}-{day:02d}", f"{month}月{day}日",
+                       f"令和{year - 2018}年{month}月{day}日"])
+
+
+def context_pairs(n, seed):
+    if n < 2 or n % 2:
+        raise ValueError("context records require a positive even count")
+    rng = random.Random(seed)
+    rows, seen = [], set()
+    for _ in range(n * 20):
+        if len(rows) == n:
+            rng.shuffle(rows)
+            return rows
+        label = ("private_date", "account_number", "private_date", "private_person")[len(rows) // 2 % 4]
+        if label == "private_date":
+            value = _context_date(rng)
+        elif label == "account_number":
+            value = rng.choice(["", "M-", "S", "K-"]) + str(rng.randint(100000, 9999999))
+        else:
+            value = pv.random_person(rng, "surname")
+        public, personal = CONTEXTS[label]
+        context = rng.choice(["", "", "", "共有メモ\n", "【確認事項】", "お知らせです。"])
+        if rng.random() < .35:
+            context += rng.choice(["全店休業日", "時刻表の改定", "システム更新予定", "全社休業日"]) + "：" + _context_date(rng) + "\n"
+        left, right = rng.choice(personal).split("{}")
+        negative = {"text": context + rng.choice(public).format(value), "spans": []}
+        positive = _build([(context + left, None), (value, label), (right, None)])
+        if positive["text"] in seen or negative["text"] in seen:
+            continue
+        rows.extend((negative, positive))
+        seen.update((negative["text"], positive["text"]))
+    raise ValueError("exhausted unique context pairs")
+
+
 def generate(n, seed):
     rng = random.Random(seed)
     rows = {}
@@ -89,9 +155,12 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("-n", type=int, default=2500)
     ap.add_argument("--seed", type=int, default=16)
-    ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    ap.add_argument("--context", action="store_true", help="generate matched personal and public contexts")
+    ap.add_argument("--out", type=Path)
     args = ap.parse_args()
-    rows = generate(args.n, args.seed)
+    if args.out is None:
+        args.out = DEFAULT_OUT.with_name("context.jsonl") if args.context else DEFAULT_OUT
+    rows = context_pairs(args.n, args.seed) if args.context else generate(args.n, args.seed)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("w", encoding="utf-8") as f:
         for row in rows:

@@ -12,6 +12,7 @@
 | [v1/development.jsonl](benchmark/v1/development.jsonl) | 52 | 開発用。敬称付きの氏名や建物名を含む住所など、96か所に注釈 |
 | [v1/formats.jsonl](benchmark/v1/formats.jsonl) | 64 | 表記ゆれの確認用。電話番号などの書式が異なる例と、マスク対象のない文書を収録 |
 | [v1/holdout.jsonl](benchmark/v1/holdout.jsonl) | 54 | モデル比較用。マスク対象を含む45件（98か所）と含まない9件 |
+| [validation/context-v1.jsonl](validation/context-v1.jsonl) | 64 | 文脈の検証用。個人情報を含む32件（42か所）と含まない32件 |
 
 [benchmark/v1/](benchmark/v1/) は架空の事例をもとに作成した評価セットです。`holdout` は複数のモデルの比較に使ってきた公開データです。収録した学習用9,818件と本文が一致する文書はありません。注釈部分をラベルで置き換え、数字、全角・半角、空白、英字の大小を揃えると、54件中1件が学習用と同じ文型になります。
 
@@ -19,7 +20,7 @@
 
 ## Python での読み込み
 
-[manifest.json](manifest.json) の `splits` に、リポジトリのルートを基準とした相対パスをまとめています。`train` は4ファイルのリストで、`development`、`formats`、`holdout` はそれぞれ1ファイルです。次の例では Python の標準ライブラリで開発用データから注釈と該当箇所を取り出します。
+[manifest.json](manifest.json) の `splits` に、リポジトリのルートを基準とした相対パスをまとめています。`train` は4ファイルのリストで、その他の項目はそれぞれ1ファイルです。次の例では Python の標準ライブラリで開発用データから注釈と該当箇所を取り出します。
 
 ```python
 import json
@@ -58,6 +59,16 @@ uv run -m unittest discover -s tests
 uv run scripts/make_benchmark.py
 uv run scripts/gen_synthetic_records_jp.py -n 2500 --seed 16 --out generated/records.jsonl
 ```
+
+### 文脈による判定
+
+同じ日付、姓、番号を使い、個人に関する文と一般向けの文を1組ずつ生成します。たとえば本人の予約日はマスクし、施設の休館日は残します。以下のコマンドで学習用の1,200組を `generated/context.jsonl` に出力します。
+
+```sh
+uv run scripts/gen_synthetic_records_jp.py --context -n 2400 --seed 17
+```
+
+検証用の `context` は別に書き起こした64件です。学習用の生成にも検証用の作成にも Sumi の文書や注釈は使っていません。
 
 ## 外部評価用データ
 

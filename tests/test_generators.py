@@ -46,6 +46,10 @@ class GeneratorTests(unittest.TestCase):
             path = root / splits[key]
             self.assertEqual(path.parent, root / "benchmark" / manifest["benchmark_version"])
             self.assertEqual(len(path.read_bytes().splitlines()), size)
+        context = [json.loads(line) for line in (root / splits["context"]).read_text(encoding="utf-8").splitlines()]
+        self.assertEqual(len(context), 64)
+        self.assertEqual(sum(not r["spans"] for r in context), 32)
+        self.assertEqual(sum(len(r["spans"]) for r in context), 42)
         subprocess.run([sys.executable, SCRIPTS / "validate_jsonl.py", "--quiet"],
                        cwd=SCRIPTS, check=True, stdout=subprocess.DEVNULL)
 
@@ -79,6 +83,23 @@ class GeneratorTests(unittest.TestCase):
                     names.append(value)
                 if span["label"] == "secret":
                     self.assertRegex(value, r"^demo_[0-9a-f]{16}(?:==|/\+7|-test)?$")
+
+    def test_independent_context_pairs(self):
+        rows = records.context_pairs(2400, 17)
+        self.assertEqual(rows, records.context_pairs(2400, 17))
+        self.assertEqual(len({r["text"] for r in rows}), 2400)
+        public = {r["text"] for r in rows if not r["spans"]}
+        self.assertEqual(len(public), 1200)
+        labels = collections.Counter()
+        for row in rows:
+            if row["spans"]:
+                span, = row["spans"]
+                labels[span["label"]] += 1
+                value = row["text"][span["start"]:span["end"]]
+                self.assertTrue(value and any(value in text for text in public))
+        self.assertEqual(labels, {"private_date": 600, "private_person": 300, "account_number": 300})
+        with self.assertRaises(ValueError):
+            records.context_pairs(3, 17)
             if len(names) > 1:
                 self.assertIn(names[-1], names[:-1])
 
