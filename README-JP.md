@@ -2,47 +2,55 @@
 
 [English](README.md)
 
-[Privacy Filter JP](https://github.com/sumeshi/privacy-filter-jp.cpp/tree/develop) の日本語学習データ、評価セット、文書生成ツールを収録しています。個人情報と認証情報を8種類のラベルで記録しています。
+[Privacy Filter JP](https://github.com/sumeshi/privacy-filter-jp.cpp/tree/develop) の学習と評価に使う日本語データと、合成データの生成ツールを収録しています。
 
 ## 収録データ
 
-| パス | 文書数 | 用途 |
+| ファイル | 文書数 | 用途 |
 | --- | ---: | --- |
-| [generated/](generated/) | 9,800 | 氏名・住所の境界（3,000件）、日付・識別番号（2,000件）、構造化項目（4,800件）の合成学習データ |
-| [benchmark/train.jsonl](benchmark/train.jsonl) | 18 | 追加の学習例 |
-| [benchmark/eval2.jsonl](benchmark/eval2.jsonl) | 52 | 開発用。役職に隣接する氏名、郵便番号を含む住所、複数行の記録など96箇所 |
-| [benchmark/formats.jsonl](benchmark/formats.jsonl) | 64 | 開発用。表記ゆれや電話番号の各種書式など73箇所。個人情報を含まない文書も収録 |
-| [benchmark/challenge2.jsonl](benchmark/challenge2.jsonl) | 54 | 最終評価用。対象を含む45文書に98箇所、対象を含まない文書が9件 |
-| `benchmark/eval.jsonl`、`benchmark/challenge.jsonl` | 18、20 | 回帰テスト用。学習データと一部の文型が重複する旧版 |
+| [generated/](generated/) | 9,800 | 氏名・住所の範囲（3,000件）、日付・識別番号（2,000件）、構造化データ（4,800件）の学習 |
+| [train.jsonl](benchmark/train.jsonl) | 18 | 追加の学習例 |
+| [development.jsonl](benchmark/development.jsonl) | 52 | 開発用。敬称付きの氏名や建物名を含む住所など、96か所に注釈 |
+| [formats.jsonl](benchmark/formats.jsonl) | 64 | 表記ゆれの確認用。電話番号などの書式が異なる例と、マスク対象のない文書を収録 |
+| [holdout.jsonl](benchmark/holdout.jsonl) | 54 | 最終評価用。マスク対象を含む45件（98か所）と含まない9件 |
+| [regression.jsonl](benchmark/regression.jsonl) | 38 | 回帰テスト用。学習データと一部の文型が重複 |
 
-第2版の評価セットは、架空の日本語文書を人手で作成したものです。誤りの分析には `eval2` と `formats` を使います。`challenge2` はモデルとしきい値を確定した後の集計に使います。
+評価用の文書は、架空の事例をもとに人手で作成しました。誤りの分析には開発用と表記ゆれ確認用のデータを使い、最終評価ではモデルと設定を確定してから集計します。
 
-[`samples/sample.txt`](samples/sample.txt) は配布パッケージに同梱する業務引継書です。[`samples/jp_sample.jsonl`](samples/jp_sample.jsonl) は学習用と旧評価用のデータから抜粋した16件の注釈例です。いずれも独立した評価には使いません。
+[`sample.txt`](samples/sample.txt) はアプリに同梱する業務引継書です。[`jp_sample.jsonl`](samples/jp_sample.jsonl) には学習用と回帰テスト用のデータから抜粋した16件の注釈例を収録しています。
 
-## 注釈形式
+## データ形式
 
-UTF-8 の JSONL で1行が1文書です。`text` の先頭を0として Unicode コードポイント単位で数え、`start` を含み `end` を含まない範囲を記録します。範囲は互いに重なりません。対象がない場合は `spans` を空配列にします。
+UTF-8 の JSONL 形式で、1行に1文書を記録します。`start` と `end` は `text` の先頭を0とする Unicode コードポイント単位の位置です。範囲には `start` を含み、`end` は含みません。マスク対象がない場合は `spans` を空配列にします。
 
 ```json
 {"text":"担当：山田太郎さん","spans":[{"start":3,"end":7,"label":"private_person"}]}
 ```
 
-[labels.json](labels.json) に氏名、住所、電話番号、メールアドレス、日付、URL、識別番号、秘密情報の定義と置換記号があります。氏名には役職や敬称を含めません。公的な識別番号と顧客番号には共通の `account_number` を使います。
+[labels.json](labels.json) に氏名、住所、電話番号、メールアドレス、日付、URL、識別番号、認証情報の8種類のラベルと置換記号を定義しています。氏名には役職や敬称を含めません。公的な識別番号と顧客番号には共通の `account_number` を使います。
 
-## 再現手順
+## 検証と生成
 
-[生成ツール](scripts/) は Python 3.11 以降に対応しています。以下のコマンドで収録データを検証し、第2版の評価セットを `generated/benchmark/` に再生成します。連絡記録の追加生成では乱数シードを固定して2,500件を作ります。
+Python 3.11 以上と [uv](https://docs.astral.sh/uv/) を使い、リポジトリのルートで実行します。
 
 ```sh
 uv run python scripts/validate_jsonl.py benchmark/*.jsonl samples/*.jsonl
 uv run python scripts/validate_jsonl.py --strict-duplicates generated/synthetic_*.jsonl --against benchmark/*.jsonl
-uv run python scripts/make_benchmark_v2.py
-uv run python scripts/gen_synthetic_records_jp.py -n 2500 --seed 16 --out generated/records.jsonl
 uv run python -m unittest discover -s tests
 ```
 
-[学習スクリプト](https://github.com/sumeshi/privacy-filter-jp.cpp/blob/develop/scripts/train_jp.py) は追加文書を生成し、本文の重複を検査した上で、評価セットと同じ文型を学習から除外します。
+次のコマンドで開発用と最終評価用のデータを `generated/benchmark/` に再生成し、連絡記録の例を `generated/records.jsonl` に2,500件出力します。
+
+```sh
+uv run python scripts/make_benchmark.py
+uv run python scripts/gen_synthetic_records_jp.py -n 2500 --seed 16 --out generated/records.jsonl
+```
 
 ## 出典とライセンス
 
-コードと同梱の合成データには [MIT ライセンス](LICENSE) が適用されます。住所の生成には[日本郵便の郵便番号データ](https://www.post.japanpost.jp/zipcode/download.html) の町域名を利用します。Stockmark の変換ツールは [ner-wikipedia-dataset](https://github.com/stockmarkteam/ner-wikipedia-dataset)（CC BY-SA 3.0）を読み込みます。これらの外部データと派生ファイルは利用者の環境で生成し、各提供元の条件に従って扱います。
+コードと同梱の合成データには [MIT ライセンス](LICENSE) が適用されます。
+
+- 住所の生成には[日本郵便の郵便番号データ](https://www.post.japanpost.jp/zipcode/download.html) の町域名を使います。
+- 固有表現の変換には Stockmark の [ner-wikipedia-dataset](https://github.com/stockmarkteam/ner-wikipedia-dataset)（CC BY-SA 3.0）を使います。
+
+外部データとその加工結果には各提供元の利用条件が適用されます。

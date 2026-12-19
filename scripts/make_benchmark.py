@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Emit the hand-curated benchmark v2 files (eval2.jsonl / challenge2.jsonl).
+"""Emit the hand-curated benchmark files (development.jsonl / holdout.jsonl).
 
 Each row is authored as a list of pieces; a piece is either a plain string
 (no span) or a (text, label) tuple. The builder concatenates pieces and
@@ -12,8 +12,8 @@ inventions, domains are example.jp/.test/.invalid. Coverage per file: all
 identifiers (mapped to account_number), furigana name pairs, O-only negatives,
 and span-boundary traps (titles, honorifics, company names, 様方).
 
-challenge2.jsonl is the blind split: do not inspect per-row errors on it while
-tuning; use eval2.jsonl for that.
+holdout.jsonl is the blind split: do not inspect per-row errors on it while
+tuning; use development.jsonl for that.
 """
 import argparse
 import collections
@@ -31,7 +31,7 @@ ACC = "account_number"
 URL = "private_url"
 SEC = "secret"
 
-EVAL2 = [
+DEVELOPMENT = [
     # --- multi-line documents -------------------------------------------
     [
         "サンプル精機株式会社\n購買部 ", ("西村健二", PER), "様\n\n",
@@ -167,7 +167,7 @@ EVAL2 = [
     ["添付の仕様書をご査収ください。"],
 ]
 
-CHALLENGE2 = [
+HOLDOUT = [
     # --- multi-line documents -------------------------------------------
     [
         "テスト管財株式会社\n管理部 ", ("矢部聡美", PER), "様\n\n",
@@ -336,7 +336,7 @@ def main() -> None:
     outdir = Path(args.outdir)
     outdir.mkdir(parents=True, exist_ok=True)
 
-    for name, spec in (("eval2.jsonl", EVAL2), ("challenge2.jsonl", CHALLENGE2)):
+    for name, spec in (("development.jsonl", DEVELOPMENT), ("holdout.jsonl", HOLDOUT)):
         rows = build_rows(spec)
         path = outdir / name
         with open(path, "w", encoding="utf-8") as f:
