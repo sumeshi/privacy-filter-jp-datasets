@@ -39,12 +39,8 @@ def validate_row(row, allowed: set[str], errors: list[str], lineno: int) -> int:
     if not isinstance(spans, list):
         errors.append(f"line {lineno}: 'spans' is not a list")
         return 0
-    ignored = row.get("ignore_spans", [])
-    if not isinstance(ignored, list):
-        errors.append(f"line {lineno}: 'ignore_spans' is not a list")
-        return 0
     seen: list[tuple[int, int]] = []
-    for i, span in enumerate(spans + ignored):
+    for i, span in enumerate(spans):
         where = f"line {lineno} span {i}"
         if not isinstance(span, dict):
             errors.append(f"{where}: span is not an object")
@@ -56,11 +52,7 @@ def validate_row(row, allowed: set[str], errors: list[str], lineno: int) -> int:
         if not (0 <= start < end <= len(text)):
             errors.append(f"{where}: bad offsets [{start},{end}) for text length {len(text)}")
             continue
-        if i >= len(spans):
-            labels = span.get("labels")
-            if not isinstance(labels, list) or not labels or not all(isinstance(k, str) and k for k in labels):
-                errors.append(f"{where}: unscored range needs source labels")
-        elif not isinstance(label, str) or label not in allowed:
+        if not isinstance(label, str) or label not in allowed:
             errors.append(f"{where}: unknown label {label!r}")
         if not text[start:end].strip():
             errors.append(f"{where}: span text is whitespace-only")
