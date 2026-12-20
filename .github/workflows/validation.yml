@@ -23,3 +23,7 @@ jobs:
         with:
           enable-cache: false
       - run: uv run --locked --group parquet scripts/prepare_validation.py
+      - name: Check offsets, labels and separation from the bundled splits
+        run: |
+          uv run --locked scripts/validate_jsonl.py --strict-duplicates generated/validation-v1.jsonl --against train/*.jsonl benchmark/v1/*.jsonl validation/*.jsonl
+          uv run --locked -m unittest discover -s tests
