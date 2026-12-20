@@ -2248,7 +2248,7 @@
 {"text": "新井部長様", "spans": [{"start": 0, "end": 2, "label": "private_person"}]}
 {"text": "申込者氏名 阿部 詩織", "spans": [{"start": 6, "end": 11, "label": "private_person"}]}
 {"text": "担当の佐々木 颯太さんへ共有してください。", "spans": [{"start": 3, "end": 9, "label": "private_person"}]}
-{"text": "林拓部長様", "spans": [{"start": 0, "end": 2, "label": "private_person"}]}
+{"text": "林 拓也部長様", "spans": [{"start": 0, "end": 4, "label": "private_person"}]}
 {"text": "契約者名：森田優斗様", "spans": [{"start": 5, "end": 9, "label": "private_person"}]}
 {"text": "サンプル株式会社 代表取締役社長 石田", "spans": [{"start": 17, "end": 19, "label": "private_person"}]}
 {"text": "申込者氏名 村田恵美", "spans": [{"start": 6, "end": 10, "label": "private_person"}]}
@@ -2514,7 +2514,7 @@
 {"text": "営業部の近藤さくら課長に確認してください。", "spans": [{"start": 4, "end": 9, "label": "private_person"}]}
 {"text": "お問い合わせ本文：先日申し込んだ石川 清です。", "spans": [{"start": 16, "end": 20, "label": "private_person"}]}
 {"text": "お問い合わせ本文：先日申し込んだ島田久美子です。", "spans": [{"start": 16, "end": 21, "label": "private_person"}]}
-{"text": "長谷部長様", "spans": [{"start": 0, "end": 2, "label": "private_person"}]}
+{"text": "長谷川道子部長様", "spans": [{"start": 0, "end": 5, "label": "private_person"}]}
 {"text": "契約者名：小林茜様", "spans": [{"start": 5, "end": 8, "label": "private_person"}]}
 {"text": "旧住所：大阪市北区梅田3-99-1 / 新住所：福岡県福岡市博多区博多駅前1-99-9", "spans": [{"start": 4, "end": 17, "label": "private_address"}, {"start": 24, "end": 43, "label": "private_address"}]}
 {"text": "サンプル株式会社 代表取締役社長 加藤", "spans": [{"start": 17, "end": 19, "label": "private_person"}]}
@@ -2895,7 +2895,7 @@
 {"text": "サンプル株式会社 代表取締役社長 工藤 智子", "spans": [{"start": 17, "end": 22, "label": "private_person"}]}
 {"text": "前田部長様", "spans": [{"start": 0, "end": 2, "label": "private_person"}]}
 {"text": "サンプル株式会社 代表取締役社長 安藤 保", "spans": [{"start": 17, "end": 21, "label": "private_person"}]}
-{"text": "佐々部長様", "spans": [{"start": 0, "end": 2, "label": "private_person"}]}
+{"text": "佐々木 真由美部長様", "spans": [{"start": 0, "end": 7, "label": "private_person"}]}
 {"text": "お問い合わせ本文：先日申し込んだ藤井 春子です。", "spans": [{"start": 16, "end": 21, "label": "private_person"}]}
 {"text": "経理部 浜田 清様から請求先住所の連絡です。", "spans": [{"start": 4, "end": 8, "label": "private_person"}]}
 {"text": "経理部 今井順子様から請求先住所の連絡です。", "spans": [{"start": 4, "end": 8, "label": "private_person"}]}

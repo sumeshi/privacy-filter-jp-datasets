@@ -6,20 +6,50 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import Mock
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 import validate_jsonl as validator
 import convert_sumi as sumi
+import gen_synthetic_boundary_jp as boundaries
+import gen_synthetic_date_id_jp as dates
 import gen_synthetic_docs_jp as docs
 import gen_synthetic_log_pii_jp as logs
 import gen_synthetic_negative_jp as negatives
 import gen_synthetic_person_jp as people
 import gen_synthetic_records_jp as records
 import gen_synthetic_structured_pii_jp as structured
+import pii_values as pv
 
 
 class GeneratorTests(unittest.TestCase):
+    def test_title_does_not_truncate_names(self):
+        for name in ("林 拓也", "長谷川道子", "佐々木 真由美"):
+            rng = Mock()
+            rng.random.return_value = 0
+            rng.choice.side_effect = [name, "{name}部長様"]
+            row = boundaries.person_example(rng)
+            self.assertEqual(row["text"], name + "部長様")
+            self.assertEqual(row["spans"], [{"start": 0, "end": len(name), "label": "private_person"}])
+
+    def test_wareki_uses_the_sampled_calendar_date(self):
+        for year, month, day, expected in [
+            (1989, 1, 7, "昭和64年1月7日"), (1989, 1, 8, "平成元年1月8日"),
+            (2019, 4, 30, "平成31年4月30日"), (2019, 5, 1, "令和元年5月1日"),
+        ]:
+            self.assertEqual(pv.format_wareki(year, month, day), expected)
+        for generate, style, expected in [
+            (dates.random_date, "wareki", "平成31年2月23日"),
+            (pv.random_date_jp, "wareki", "平成31年2月23日"),
+            (pv.random_date_jp, "wareki_short", "平31.2.23"),
+        ]:
+            rng = Mock()
+            rng.randint.side_effect = [2019, 2, 23]
+            rng.choice.return_value = style
+            rng.choices.return_value = [style]
+            self.assertEqual(generate(rng, "recent"), expected)
+
     def test_sumi_keeps_offsets_and_source(self):
         row = {"doc_id": "example", "text": "📮12 東", "source_ref": "fixture",
                "spans": json.dumps([dict(start=1, end=3, label="POSTAL_CODE", text="12"),

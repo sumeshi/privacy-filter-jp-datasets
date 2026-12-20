@@ -9,6 +9,8 @@ from pathlib import Path
 import random
 import sys
 
+from pii_values import YEAR_RANGES, format_wareki
+
 DEFAULT_OUT = Path(__file__).resolve().parents[1] / "generated" / "synthetic_date_id_jp.jsonl"
 
 # (prefix, suffix, year-range key). Span offsets come from len(prefix)/len(suffix).
@@ -31,22 +33,6 @@ DATE_TEMPLATES = [
     ("契約日は", "になります。", "recent"),
 ]
 
-YEAR_RANGES = {
-    "birth": (1940, 2015),
-    "recent": (2015, 2026),
-    "any": (1940, 2026),
-}
-
-# (era name, valid era-year range). Era years are independent of the western
-# year above -- we only need a plausible-looking 和暦 string, not a real
-# calendar conversion.
-ERAS = [
-    ("令和", (1, 8)),
-    ("平成", (1, 31)),
-    ("昭和", (1, 64)),
-    ("大正", (1, 15)),
-]
-
 # (prefix, suffix, id-style key).
 ID_TEMPLATES = [
     ("顧客番号：", "", "cust"),
@@ -63,10 +49,6 @@ ID_TEMPLATES = [
 ]
 
 
-def wareki_year_str(era_year: int) -> str:
-    return "元" if era_year == 1 else str(era_year)
-
-
 def random_date(rng: random.Random, year_key: str) -> str:
     year = rng.randint(*YEAR_RANGES[year_key])
     month, day = rng.randint(1, 12), rng.randint(1, 28)
@@ -81,8 +63,7 @@ def random_date(rng: random.Random, year_key: str) -> str:
         return f"{year}-{month:02d}-{day:02d}"
     if style == "dot":
         return f"{year}.{month:02d}.{day:02d}"
-    era_name, (lo, hi) = rng.choice(ERAS)
-    return f"{era_name}{wareki_year_str(rng.randint(lo, hi))}年{month}月{day}日"
+    return format_wareki(year, month, day)
 
 
 def random_identifier(rng: random.Random, id_key: str) -> str:

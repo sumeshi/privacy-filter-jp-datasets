@@ -512,13 +512,6 @@ def random_secret(rng: random.Random) -> str:
 # Date generator
 # ---------------------------------------------------------------------------
 
-ERAS = [
-    ("令和", (1, 8)),
-    ("平成", (1, 31)),
-    ("昭和", (1, 64)),
-    ("大正", (1, 15)),
-]
-
 YEAR_RANGES: dict[str, tuple[int, int]] = {
     "birth": (1940, 2015),
     "recent": (2015, 2026),
@@ -526,6 +519,17 @@ YEAR_RANGES: dict[str, tuple[int, int]] = {
 }
 
 _ZEN_DIGITS = str.maketrans("0123456789", "０１２３４５６７８９")
+
+
+def format_wareki(year: int, month: int, day: int, *, short: bool = False) -> str:
+    """Format a sampled date in the generator's supported years (1940 onward)."""
+    for era, start in (("令和", (2019, 5, 1)), ("平成", (1989, 1, 8)), ("昭和", (1926, 12, 25))):
+        if (year, month, day) >= start:
+            n = year - start[0] + 1
+            if short:
+                return f"{era[0]}{n}.{month}.{day}"
+            return f"{era}{'元' if n == 1 else n}年{month}月{day}日"
+    raise ValueError("date predates the supported eras")
 
 
 def random_date_jp(rng: random.Random, year_key: str = "any") -> str:
@@ -547,20 +551,11 @@ def random_date_jp(rng: random.Random, year_key: str = "any") -> str:
         return f"{year}-{month:02d}-{day:02d}"
     if style == "dot":
         return f"{year}.{month:02d}.{day:02d}"
-    if style == "wareki_short":
-        era_name, (lo, hi) = rng.choice(ERAS)
-        era_abbr = era_name[0]  # 令, 平, 昭, 大
-        ey = rng.randint(lo, hi)
-        return f"{era_abbr}{ey}.{month}.{day}"
+    if style in ("wareki", "wareki_short"):
+        return format_wareki(year, month, day, short=style == "wareki_short")
     if style == "no_year":
         return f"{month}月{day}日"
-    if style == "zenkaku":
-        return f"{year}年{month}月{day}日".translate(_ZEN_DIGITS)
-    # wareki
-    era_name, (lo, hi) = rng.choice(ERAS)
-    ey = rng.randint(lo, hi)
-    ey_str = "元" if ey == 1 else str(ey)
-    return f"{era_name}{ey_str}年{month}月{day}日"
+    return f"{year}年{month}月{day}日".translate(_ZEN_DIGITS)
 
 
 # ---------------------------------------------------------------------------

@@ -70,8 +70,6 @@ def person_example(rng: random.Random) -> dict:
         "担当の{name}さんへ共有してください。",
         "営業部の{name}課長に確認してください。",
     ])
-    if "{name}部長様" in template and len(name) > 2:
-        name = name.replace(" ", "")[:2]
     text = template.format(name=name)
     return one_span(text, name, "private_person")
 

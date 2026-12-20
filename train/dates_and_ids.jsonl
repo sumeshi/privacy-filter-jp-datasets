@@ -416,7 +416,7 @@
 {"text": "お客様番号：C2869863", "spans": [{"start": 6, "end": 14, "label": "account_number"}]}
 {"text": "受付番号はR20210827-5198です。", "spans": [{"start": 5, "end": 19, "label": "account_number"}]}
 {"text": "お誕生日：昭和14年10月20日", "spans": [{"start": 5, "end": 16, "label": "private_date"}]}
-{"text": "誕生日：令和元年2月23日", "spans": [{"start": 4, "end": 13, "label": "private_date"}]}
+{"text": "誕生日：平成31年2月23日", "spans": [{"start": 4, "end": 14, "label": "private_date"}]}
 {"text": "契約番号：CNTR-2016-315", "spans": [{"start": 5, "end": 18, "label": "account_number"}]}
 {"text": "生年月日は2013/07/18です。", "spans": [{"start": 5, "end": 15, "label": "private_date"}]}
 {"text": "生年月日は1943-05-20です。", "spans": [{"start": 5, "end": 15, "label": "private_date"}]}
@@ -809,7 +809,7 @@
 {"text": "お申込み番号：A61674676", "spans": [{"start": 7, "end": 16, "label": "account_number"}]}
 {"text": "お問い合わせ番号：R20170820-7834", "spans": [{"start": 9, "end": 23, "label": "account_number"}]}
 {"text": "誕生日：1982/5/21", "spans": [{"start": 4, "end": 13, "label": "private_date"}]}
-{"text": "生年月日は令和元年3月24日です。", "spans": [{"start": 5, "end": 14, "label": "private_date"}]}
+{"text": "生年月日は平成31年3月24日です。", "spans": [{"start": 5, "end": 15, "label": "private_date"}]}
 {"text": "申込番号：A02679068", "spans": [{"start": 5, "end": 14, "label": "account_number"}]}
 {"text": "お客様番号：C6002387", "spans": [{"start": 6, "end": 14, "label": "account_number"}]}
 {"text": "申込番号：A24929928", "spans": [{"start": 5, "end": 14, "label": "account_number"}]}
@@ -1342,7 +1342,7 @@
 {"text": "受付番号：R20181022-7437", "spans": [{"start": 5, "end": 19, "label": "account_number"}]}
 {"text": "生年月日は1960-04-23です。", "spans": [{"start": 5, "end": 15, "label": "private_date"}]}
 {"text": "受付番号はR20180113-5648です。", "spans": [{"start": 5, "end": 19, "label": "account_number"}]}
-{"text": "お届け予定日：令和元年4月25日", "spans": [{"start": 7, "end": 16, "label": "private_date"}]}
+{"text": "お届け予定日：平成31年4月25日", "spans": [{"start": 7, "end": 17, "label": "private_date"}]}
 {"text": "受付番号：R20241207-8141", "spans": [{"start": 5, "end": 19, "label": "account_number"}]}
 {"text": "お申込み番号：A18115236", "spans": [{"start": 7, "end": 16, "label": "account_number"}]}
 {"text": "予約日：2023-11-08", "spans": [{"start": 4, "end": 14, "label": "private_date"}]}
@@ -1520,7 +1520,7 @@
 {"text": "申込番号：A60717436", "spans": [{"start": 5, "end": 14, "label": "account_number"}]}
 {"text": "ご予約日：令和8年6月13日", "spans": [{"start": 5, "end": 14, "label": "private_date"}]}
 {"text": "お申込み番号：A53014093", "spans": [{"start": 7, "end": 16, "label": "account_number"}]}
-{"text": "お申込み日：令和元年2月10日", "spans": [{"start": 6, "end": 15, "label": "private_date"}]}
+{"text": "お申込み日：平成31年2月10日", "spans": [{"start": 6, "end": 16, "label": "private_date"}]}
 {"text": "顧客番号：C2720033", "spans": [{"start": 5, "end": 13, "label": "account_number"}]}
 {"text": "生年月日：1997/4/14", "spans": [{"start": 5, "end": 14, "label": "private_date"}]}
 {"text": "申込番号：A08856050", "spans": [{"start": 5, "end": 14, "label": "account_number"}]}
