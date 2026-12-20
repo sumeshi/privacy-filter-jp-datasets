@@ -70,6 +70,19 @@ uv run scripts/gen_synthetic_records_jp.py --context -n 2400 --seed 17
 
 The 64 documents in `context` were written separately for validation. Both the training pairs and validation examples are independent of Sumi's documents and annotations.
 
+## Checkpoint selection
+
+```sh
+uv run --group parquet scripts/prepare_validation.py
+```
+
+This writes 270 documents to `generated/validation-v1.jsonl`. The script verifies both downloads and the output against pinned SHA-256 digests. It caches the originals in `raw/validation-v1/`. These documents are for selecting a checkpoint. Keep them out of training and final benchmark scores.
+
+- [Nemotron-PII-Japan](https://huggingface.co/datasets/nvidia/Nemotron-PII-Japan/tree/a074898c902870f2830b521cfac8a1482515374f) by Ogushi et al., NVIDIA ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Privacy Filter JP selected 246 synthetic business documents across 8 domains. We took six documents per eligible type, one from each sixth of the source file. We required a mapped span, limited length to 800 characters and filtered similar forms within each type using character 5-grams. 41 of 43 types qualified.
+- [lawqa_jp](https://github.com/digital-go-jp/lawqa_jp/tree/fce599797ce9b582045a32a5710d9197e7200959) by the Digital Agency of Japan ([Public Data License 1.0](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0)). Privacy Filter JP extracted eight paragraphs from each of three statutes and marked the 24 excerpts as containing no personal information. We used only the statute text in the context field.
+
+[The converter](scripts/prepare_validation.py) keeps the source and license on each row. It joins adjacent name components, combines address components and maps the annotations to the eight project labels. Unmapped ranges in `ignore_spans` are excluded from validation loss. For example, dates of birth count as private dates, while general dates lack a reliable privacy distinction.
+
 ## External evaluation
 
 The following command uses curl to fetch three splits from [NagaYu’s Sumi corpus](https://huggingface.co/datasets/NagaYu/sumi-ja-pii-corpus/tree/c7cc4536f00d78d00504c33ea14cc74931764014) (CC BY-SA 4.0). They cover business documents (`test`, 2,000), synthetic personal information inserted into existing prose (`ood`, 520) and documents with no annotated personal information (`negatives`, 2,000).

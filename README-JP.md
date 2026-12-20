@@ -70,6 +70,19 @@ uv run scripts/gen_synthetic_records_jp.py --context -n 2400 --seed 17
 
 検証用の `context` は別に書き起こした64件です。学習用の生成にも検証用の作成にも Sumi の文書や注釈は使っていません。
 
+## 追加学習時のモデル選択
+
+```sh
+uv run --group parquet scripts/prepare_validation.py
+```
+
+検証用の270件を `generated/validation-v1.jsonl` に保存します。初回取得時に元データを `raw/validation-v1/` に保存し、入力と出力の SHA-256 を照合します。この270件は学習中のモデル選択にのみ使い、学習用データや最終評価には含めません。
+
+- NVIDIA（Ogushi ほか）の [Nemotron-PII-Japan](https://huggingface.co/datasets/nvidia/Nemotron-PII-Japan/tree/a074898c902870f2830b521cfac8a1482515374f)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）から、8分野の合成業務文書246件を抽出しました。マスク対象の注釈がある800字以内の文書に絞り、種類ごとに元データを6等分した各区間から1件ずつ選びました。5文字単位で比較して似た文書を除き、全43種類のうち41種類を採用しました。
+- デジタル庁の [lawqa_jp](https://github.com/digital-go-jp/lawqa_jp/tree/fce599797ce9b582045a32a5710d9197e7200959)（[公共データ利用規約 第1.0版](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0)）から、Privacy Filter JP が金融商品取引法、薬機法、借地借家法の条文を8件ずつ抜粋し、個人情報を含まない例として注釈を付けました。設問と解答は使っていません。
+
+[変換処理](scripts/prepare_validation.py)では各行に出典と利用条件を記録し、隣接する姓と名や住所の構成要素をまとめて8種類のラベルに対応付けます。対応が曖昧な範囲は `ignore_spans` に記録し、検証損失の計算から除きます。たとえば生年月日は対象に含め、個人に関する日付かどうかを判別できない一般の日付は除きます。
+
 ## 外部評価用データ
 
 [NagaYu の Sumi](https://huggingface.co/datasets/NagaYu/sumi-ja-pii-corpus/tree/c7cc4536f00d78d00504c33ea14cc74931764014)（CC BY-SA 4.0）から業務文書 `test` 2,000件、既存の文章に架空の個人情報を挿入した `ood` 520件、マスク対象のない `negatives` 2,000件を取得します。curl を使用します。

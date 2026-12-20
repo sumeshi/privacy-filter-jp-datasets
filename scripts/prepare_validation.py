@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NV = "https://huggingface.co/datasets/nvidia/Nemotron-PII-Japan"
 NV_REV = "a074898c902870f2830b521cfac8a1482515374f"
 LAW_REV = "fce599797ce9b582045a32a5710d9197e7200959"
+VALIDATION_SHA256 = "5d3825538d871c33f54fbf2583a2f4954d8c1217837915da4d009b186a42a7a2"
 SOURCES = {
     "data.parquet": (
         f"{NV}/resolve/{NV_REV}/data.parquet",
@@ -109,9 +110,9 @@ def convert(row):
             gap = text[prev["end"]:start]
             parts = prev["parts"] | {key}
             # Never join across fields, line breaks or two different people.
-            name = parts == NAMES and len(prev["parts"]) == 1 and key not in prev["parts"]
+            name = parts == NAMES and len(prev["parts"]) == 1 and start >= prev["end"]
             address = parts <= ADDRESSES
-            if (name or address) and not gap.strip(" \t　") and (address or start >= prev["end"]):
+            if (name or address) and not gap.strip(" \t　"):
                 prev["end"] = max(prev["end"], end)
                 prev["parts"] = parts
                 continue
@@ -122,7 +123,8 @@ def convert(row):
     spans, ignored = [], []
     for group in groups:
         parts = group.pop("parts")
-        label = LABELS.get(next(iter(parts)))
+        # All members of a merged group belong to the same target category.
+        label = LABELS.get(min(parts))
         if label and not parts <= {"prefecture", "city"}:
             spans.append({**group, "label": label})
         else:
@@ -150,16 +152,13 @@ def shingles(row):
     return {text[i:i + 5] for i in range(max(1, len(text) - 4))}
 
 
-def select(records):
+def select(records, size=100000, per_type=6):
     # Take one per document type from each sixth of the pinned file. Avoid
     # selecting a run of near-identical forms from the start of a category.
     chosen, seen, types = [], set(), {}
-    total = annotations = 0
     for index, raw in enumerate(records):
-        total += 1
-        annotations += len(raw["spans"])
         kind = raw["document_type"]
-        block = (kind, index * 6 // 100000)
+        block = (kind, index * per_type // size)
         if block in seen or len(raw["text"]) > 800:
             continue
         row = convert(raw)
@@ -167,13 +166,12 @@ def select(records):
             continue
         grams = shingles(row)
         prior = types.setdefault(kind, [])
-        if any(5 * len(grams & other) >= 4 * len(grams | other) for other in prior):
+        # Jaccard similarity of 0.8 or higher counts as a near duplicate.
+        if any(len(grams & other) >= 0.8 * len(grams | other) for other in prior):
             continue
         prior.append(grams)
         chosen.append(row)
         seen.add(block)
-    if (total, annotations) != (100000, 810703):
-        raise ValueError("Unexpected size of Nemotron-PII-Japan")
     return chosen
 
 
@@ -189,7 +187,6 @@ def main():
            f"{len(set(r['document_type'] for r in positives))} types, "
            f"{len(set(r['domain'] for r in positives))} domains, "
            f"max length {max(len(r['text']) for r in positives)}")
-    report(f"Document types: {dict(Counter(r['document_type'] for r in positives))}")
     report(f"Digital Agency lawqa_jp: {len(negatives)} negative examples from "
            f"{len(set(r['document_type'] for r in negatives))} statutes")
     rows = positives + negatives
@@ -203,11 +200,13 @@ def main():
         raise ValueError("Duplicate source document or text")
     labels = Counter(s["label"] for r in rows for s in r["spans"])
     report(f"Targets: {dict(labels)}")
-    report(f"Unscored: {dict(Counter(k for r in positives for s in r['ignore_spans'] for k in s['labels']))}")
+    report(f"Unscored ranges: {sum(len(r['ignore_spans']) for r in positives)}")
     if set(labels) != allowed:
         raise ValueError("Missing a target label")
     payload = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in rows).encode()
-    report(f"validation-v1: {len(rows)} rows, SHA-256 {hashlib.sha256(payload).hexdigest()}")
+    if hashlib.sha256(payload).hexdigest() != VALIDATION_SHA256:
+        raise ValueError("Unexpected validation-v1 content")
+    report(f"validation-v1: {len(rows)} rows, SHA-256 {VALIDATION_SHA256}")
     args.out.parent.mkdir(exist_ok=True, parents=True)
     args.out.write_bytes(payload)
 
